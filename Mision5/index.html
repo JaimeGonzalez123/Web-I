@@ -224,7 +224,184 @@
           </div>
         </figure>
       </section>
+      <!-- ============ LA APP (BENTO) ============ -->
+      <section id="app" class="border-y-2 border-tinta bg-papel-2 dark:border-tinta-3 dark:bg-tinta-2/50">
+        <div class="mx-auto max-w-pagina px-5 py-seccion md:px-8 lg:py-seccion-lg">
+          <h2 class="max-w-3xl font-display text-5xl leading-none font-black uppercase md:text-6xl">Todo lo que necesitas para no esperar.</h2>
+
+          <!-- Rejilla tipo «bento»: 1 columna en móvil, 6 en tableta, 12 en escritorio -->
+          <div class="mt-12 grid gap-4 md:grid-cols-6 lg:grid-cols-12">
+            <!-- Aforo por zonas: la tarjeta grande ocupa dos filas en escritorio -->
+            <article class="flex flex-col rounded-tarjeta bg-tinta p-6 text-papel md:col-span-6 md:p-8 lg:col-span-7 lg:row-span-2 dark:bg-tinta-3">
+              <h3 class="text-2xl font-bold">Aforo por zonas</h3>
+              <p class="mt-2 text-niebla">No es lo mismo un gimnasio al 70 % que la sala de pesas a reventar. Mira cada zona por separado.</p>
+              <ul class="mt-8 flex flex-1 flex-col justify-end gap-4">
+                <li>
+                  <div class="flex justify-between text-sm font-semibold"><span>Musculación</span><span class="tabular-nums">95 %</span></div>
+                  <div class="mt-2 h-3 rounded-full bg-tinta-3 dark:bg-tinta-2"><div class="h-full w-[95%] rounded-full bg-lleno"></div></div>
+                </li>
+                <li>
+                  <div class="flex justify-between text-sm font-semibold"><span>Peso libre</span><span class="tabular-nums">88 %</span></div>
+                  <div class="mt-2 h-3 rounded-full bg-tinta-3 dark:bg-tinta-2"><div class="h-full w-[88%] rounded-full bg-lleno"></div></div>
+                </li>
+                <li>
+                  <div class="flex justify-between text-sm font-semibold"><span>Cardio</span><span class="tabular-nums">64 %</span></div>
+                  <div class="mt-2 h-3 rounded-full bg-tinta-3 dark:bg-tinta-2"><div class="h-full w-[64%] rounded-full bg-medio"></div></div>
+                </li>
+                <li>
+                  <div class="flex justify-between text-sm font-semibold"><span>Funcional</span><span class="tabular-nums">30 %</span></div>
+                  <div class="mt-2 h-3 rounded-full bg-tinta-3 dark:bg-tinta-2"><div class="h-full w-[30%] rounded-full bg-libre"></div></div>
+                </li>
+                <li>
+                  <div class="flex justify-between text-sm font-semibold"><span>Estiramientos</span><span class="tabular-nums">12 %</span></div>
+                  <div class="mt-2 h-3 rounded-full bg-tinta-3 dark:bg-tinta-2"><div class="h-full w-[12%] rounded-full bg-libre"></div></div>
+                </li>
+              </ul>
+            </article>
+
+            <!-- Avísame -->
+            <article class="rounded-tarjeta bg-volt p-6 text-tinta md:col-span-3 lg:col-span-5">
+              <h3 class="text-2xl font-bold">Avísame</h3>
+              <p class="mt-2 text-tinta/80">Elige una hora o un porcentaje y olvídate. Te avisamos.</p>
+              <div class="mt-6 flex items-start gap-3 rounded-2xl bg-papel p-4 shadow-duro">
+                <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-tinta" aria-hidden="true">
+                  <span class="size-3 rounded-full bg-libre"></span>
+                </span>
+                <div class="min-w-0">
+                  <p class="text-sm font-bold">AforoYa · ahora</p>
+                  <p class="text-sm">Gimnasio Chamberí ya está en verde: 35&nbsp;%. Buen momento.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Modo entreno -->
+            <article class="rounded-tarjeta border-2 border-tinta bg-papel p-6 md:col-span-3 lg:col-span-5 dark:border-tinta-3 dark:bg-tinta">
+              <h3 class="text-2xl font-bold">Modo entreno</h3>
+              <p class="mt-2 text-gris dark:text-niebla">Dinos qué vas a entrenar y te enseñamos tus zonas con el cronómetro en marcha.</p>
+              <p class="mt-5 font-display text-5xl font-black tabular-nums">00:42:17</p>
+              <ul class="mt-4 flex flex-wrap gap-2 text-sm font-semibold">
+                <li class="rounded-full bg-tinta px-3 py-1 text-papel dark:bg-papel dark:text-tinta">Espalda</li>
+                <li class="rounded-full bg-tinta px-3 py-1 text-papel dark:bg-papel dark:text-tinta">Core</li>
+                <li class="rounded-full border-2 border-dashed border-gris px-3 py-1 text-gris dark:border-niebla dark:text-niebla">+ Piernas</li>
+              </ul>
+            </article>
+
+            <!-- Resumen -->
+            <article class="flex flex-col justify-between gap-6 rounded-tarjeta border-2 border-tinta bg-papel p-6 md:col-span-3 lg:col-span-4 dark:border-tinta-3 dark:bg-tinta">
+              <h3 class="text-2xl font-bold">Resumen al salir</h3>
+              <p><span class="block font-display text-marcador font-black">0 min</span><span class="text-gris dark:text-niebla">esperando una máquina</span></p>
+            </article>
+
+            <!-- Cerca de ti -->
+            <article class="rounded-tarjeta border-2 border-tinta bg-papel p-6 md:col-span-3 lg:col-span-8 dark:border-tinta-3 dark:bg-tinta">
+              <h3 class="text-2xl font-bold">¿Tienes prisa?</h3>
+              <p class="mt-2 text-gris dark:text-niebla">Si el tuyo está lleno, mira los de alrededor ordenados por color y distancia.</p>
+              <ul class="mt-6 grid gap-3 sm:grid-cols-3 md:grid-cols-1 lg:grid-cols-3">
+                <li class="flex items-center justify-between gap-3 rounded-2xl bg-papel-2 px-4 py-3 dark:bg-tinta-2"><span class="font-semibold">Nave 21</span><span class="flex items-center gap-2 text-sm font-bold tabular-nums"><span class="size-2.5 rounded-full bg-libre" aria-hidden="true"></span>350 m</span></li>
+                <li class="flex items-center justify-between gap-3 rounded-2xl bg-papel-2 px-4 py-3 dark:bg-tinta-2"><span class="font-semibold">Forma</span><span class="flex items-center gap-2 text-sm font-bold tabular-nums"><span class="size-2.5 rounded-full bg-libre" aria-hidden="true"></span>1,2 km</span></li>
+                <li class="flex items-center justify-between gap-3 rounded-2xl bg-papel-2 px-4 py-3 dark:bg-tinta-2"><span class="font-semibold">Box Lavapiés</span><span class="flex items-center gap-2 text-sm font-bold tabular-nums"><span class="size-2.5 rounded-full bg-medio" aria-hidden="true"></span>1,8 km</span></li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PARA GIMNASIOS ============ -->
+      <section id="gimnasios" class="mx-auto grid max-w-pagina gap-10 px-5 py-seccion md:px-8 lg:grid-cols-2 lg:items-center lg:gap-16 lg:py-seccion-lg">
+        <div>
+          <p class="text-sm font-bold tracking-widest text-volt-oscuro uppercase dark:text-volt">Para gimnasios</p>
+          <h2 class="mt-3 font-display text-5xl leading-none font-black uppercase md:text-6xl">Reparte la gente sin tocar el horario.</h2>
+          <p class="mt-5 text-gris dark:text-niebla">Conecta tus tornos y tus socios eligen la mejor hora. Menos picos, menos quejas y un panel para ver tu gimnasio en directo.</p>
+          <ul class="mt-8 flex flex-col gap-4">
+            <li class="flex gap-3">
+              <svg class="mt-0.5 size-6 shrink-0 rounded-full bg-volt p-1 text-tinta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+              <span><strong class="font-semibold">Sin hardware nuevo.</strong> Leemos las entradas y salidas de los tornos que ya tienes.</span>
+            </li>
+            <li class="flex gap-3">
+              <svg class="mt-0.5 size-6 shrink-0 rounded-full bg-volt p-1 text-tinta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+              <span><strong class="font-semibold">Panel en directo.</strong> Aforo, pico del día y entradas por hora en una sola pantalla.</span>
+            </li>
+            <li class="flex gap-3">
+              <svg class="mt-0.5 size-6 shrink-0 rounded-full bg-volt p-1 text-tinta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+              <span><strong class="font-semibold">Datos anónimos.</strong> Contamos personas, no sabemos quién es cada una.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Panel del dueño -->
+        <div class="rounded-tarjeta border-2 border-tinta bg-tinta p-5 text-papel shadow-duro-volt md:p-8 dark:border-tinta-3 dark:bg-tinta-2">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <p class="font-semibold">Panel · Gimnasio Centro</p>
+            <p class="flex items-center gap-2 text-xs font-bold tracking-widest text-volt uppercase">
+              <span class="size-2 rounded-full bg-volt motion-safe:animate-pulse" aria-hidden="true"></span>Tornos conectados
+            </p>
+          </div>
+          <dl class="mt-6 grid grid-cols-2 gap-3 md:gap-4">
+            <div class="rounded-2xl bg-tinta-2 p-4 dark:bg-tinta"><dt class="text-sm text-niebla">Ahora</dt><dd class="font-display text-4xl font-black tabular-nums md:text-5xl">34 %</dd></div>
+            <div class="rounded-2xl bg-tinta-2 p-4 dark:bg-tinta"><dt class="text-sm text-niebla">Pico de hoy</dt><dd class="font-display text-4xl font-black text-lleno tabular-nums md:text-5xl">74 %</dd></div>
+            <div class="rounded-2xl bg-tinta-2 p-4 dark:bg-tinta"><dt class="text-sm text-niebla">Entradas hoy</dt><dd class="font-display text-4xl font-black tabular-nums md:text-5xl">412</dd></div>
+            <div class="rounded-2xl bg-tinta-2 p-4 dark:bg-tinta"><dt class="text-sm text-niebla">Estancia media</dt><dd class="font-display text-4xl font-black tabular-nums md:text-5xl">58′</dd></div>
+          </dl>
+          <ul class="mt-6 flex flex-col divide-y divide-tinta-3 text-sm">
+            <li class="flex justify-between py-2"><span class="text-niebla tabular-nums">11:46</span><span>Torno 2 · entrada</span></li>
+            <li class="flex justify-between py-2"><span class="text-niebla tabular-nums">11:44</span><span>Torno 1 · salida</span></li>
+            <li class="flex justify-between py-2"><span class="text-niebla tabular-nums">11:43</span><span>Torno 1 · entrada</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ PREGUNTAS ============ -->
+      <section id="preguntas" class="mx-auto grid max-w-pagina gap-8 px-5 pb-seccion md:px-8 lg:grid-cols-12 lg:pb-seccion-lg">
+        <h2 class="font-display text-5xl leading-none font-black uppercase md:text-6xl lg:col-span-4">Preguntas</h2>
+        <div class="flex flex-col gap-3 lg:col-span-8">
+          <details class="group rounded-tarjeta border-2 border-tinta p-5 open:bg-papel-2 dark:border-tinta-3 dark:open:bg-tinta-2" open>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold">
+              ¿Cómo sabéis cuánta gente hay?
+              <span class="font-display text-3xl transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-3 text-gris dark:text-niebla">Con los tornos de la entrada: cada entrada suma y cada salida resta. El porcentaje se calcula sobre el aforo máximo que declara el gimnasio.</p>
+          </details>
+          <details class="group rounded-tarjeta border-2 border-tinta p-5 open:bg-papel-2 dark:border-tinta-3 dark:open:bg-tinta-2">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold">
+              ¿Cuánto cuesta?
+              <span class="font-display text-3xl transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-3 text-gris dark:text-niebla">Para los socios es gratis. Los gimnasios que se conectan son los que pagan el panel.</p>
+          </details>
+          <details class="group rounded-tarjeta border-2 border-tinta p-5 open:bg-papel-2 dark:border-tinta-3 dark:open:bg-tinta-2">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold">
+              ¿Y si mi gimnasio no sale?
+              <span class="font-display text-3xl transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-3 text-gris dark:text-niebla">Pídelo desde la app. Cuantos más socios lo pidan, antes hablamos con ellos.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- ============ LLAMADA FINAL ============ -->
+      <section id="descargar" class="px-5 pb-seccion md:px-8 lg:pb-seccion-lg">
+        <div class="mx-auto flex max-w-pagina flex-col items-start gap-8 rounded-tarjeta border-2 border-tinta bg-volt p-8 text-tinta md:p-12 lg:flex-row lg:items-end lg:justify-between dark:border-volt">
+          <h2 class="font-display text-gigante font-black uppercase">Tu gimnasio,<br />en verde.</h2>
+          <div class="flex w-full flex-col gap-3 sm:w-auto">
+            <a href="https://rafaeljaenhernandez-dev.github.io/PROYECTOS3/mvp/" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 rounded-full bg-tinta px-7 py-4 font-semibold text-papel transition-transform hover:-translate-y-0.5">Probar la demo</a>
+            <p class="text-sm font-medium">Beta abierta en Madrid · Android e iOS</p>
+          </div>
+        </div>
+      </section>
     </main>
+
+    <!-- ============ PIE ============ -->
+    <footer class="border-t-2 border-tinta dark:border-tinta-3">
+      <div class="mx-auto flex max-w-pagina flex-col gap-6 px-5 py-10 text-sm md:flex-row md:items-center md:justify-between md:px-8">
+        <p class="font-display text-2xl font-black uppercase">AforoYa</p>
+        <ul class="flex flex-wrap gap-x-6 gap-y-2 font-semibold">
+          <li><a class="hover:underline" href="#como">Cómo funciona</a></li>
+          <li><a class="hover:underline" href="#app">La app</a></li>
+          <li><a class="hover:underline" href="#gimnasios">Para gimnasios</a></li>
+        </ul>
+        <p class="text-gris dark:text-niebla">Proyecto académico · U-tad 2026-27</p>
+      </div>
+    </footer>
 
     <script type="module" src="/src/main.js"></script>
   </body>
