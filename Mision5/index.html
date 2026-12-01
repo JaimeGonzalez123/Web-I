@@ -76,7 +76,9 @@
           </p>
 
           <h1 class="mt-6 font-display text-titular font-bold tracking-tight motion-safe:animate-entrada motion-safe:retardo-100">
-            Tu masa madre, <em class="font-medium text-horno-oscuro dark:text-trigo">en su punto.</em>
+            Tu masa madre,
+            <!-- El subrayado es un trazo SVG que se «dibuja» con la animación trazar -->
+            <em class="inline-flex flex-col font-medium text-horno-oscuro dark:text-trigo">en su punto.<svg class="-mt-1 h-3 w-full md:h-4" viewBox="0 0 200 12" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M3 8C30 2 52 12 82 6s50-4 78 1 30 2 37-3" stroke="currentColor" stroke-width="3" stroke-linecap="round" pathLength="1" stroke-dasharray="1" class="motion-safe:animate-trazar"/></svg></em>
           </h1>
 
           <p class="mt-6 max-w-xl text-lg text-corteza-suave md:text-xl dark:text-avena motion-safe:animate-entrada motion-safe:retardo-200">
@@ -84,9 +86,9 @@
           </p>
 
           <div class="mt-8 flex flex-col gap-3 sm:flex-row motion-safe:animate-entrada motion-safe:retardo-300">
-            <a href="#descargar" class="inline-flex items-center justify-center gap-2 rounded-full bg-corteza px-7 py-4 font-bold text-harina shadow-horno transition-colors hover:bg-horno-oscuro dark:bg-trigo dark:text-corteza dark:hover:bg-harina">
+            <a href="#descargar" class="group inline-flex items-center justify-center gap-2 rounded-full bg-corteza px-7 py-4 font-bold text-harina shadow-horno transition-colors hover:bg-horno-oscuro dark:bg-trigo dark:text-corteza dark:hover:bg-harina">
               Descargar gratis
-              <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>
+              <svg class="size-5 transition-transform group-hover:translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>
             </a>
             <a href="#como" class="inline-flex items-center justify-center rounded-full border-2 border-corteza px-7 py-4 font-bold transition-colors hover:bg-corteza hover:text-harina dark:border-harina dark:hover:bg-harina dark:hover:text-corteza">Cómo funciona</a>
           </div>
@@ -101,13 +103,14 @@
         </div>
 
         <!-- El tarro de Rigoberta, hecho solo con utilidades -->
-        <div class="flex flex-col items-center gap-6 sm:flex-row sm:justify-center lg:col-span-5 lg:flex-col lg:items-end motion-safe:animate-entrada motion-safe:retardo-300">
+        <!-- Grid de 2 columnas: el tarro | sello y etiquetas; la ficha ocupa las dos columnas debajo -->
+        <div class="grid grid-cols-[auto_auto] items-center justify-center gap-x-4 gap-y-8 lg:col-span-5 lg:justify-end motion-safe:animate-entrada motion-safe:retardo-300">
           <figure class="flex flex-col items-center" role="img" aria-label="Tarro de masa madre: ha subido 2,1 veces desde el último refresco y está en su punto">
             <!-- Tapa -->
-            <span class="h-5 w-40 rounded-t-xl bg-corteza dark:bg-avena" aria-hidden="true"></span>
-            <span class="h-3 w-44 rounded-sm bg-horno" aria-hidden="true"></span>
+            <span class="h-5 w-40 rounded-t-xl bg-corteza md:w-48 dark:bg-avena" aria-hidden="true"></span>
+            <span class="h-3 w-44 rounded-sm bg-horno md:w-52" aria-hidden="true"></span>
             <!-- Cristal: un grid de una sola celda donde se apilan la masa y la marca del refresco -->
-            <div class="grid h-72 w-52 overflow-hidden rounded-tarro rounded-t-2xl border-4 border-corteza bg-harina-2/60 shadow-horno dark:border-avena dark:bg-centeno-2">
+            <div class="grid h-72 w-52 overflow-hidden md:h-80 md:w-60 rounded-tarro rounded-t-2xl border-4 border-corteza bg-harina-2/60 shadow-horno dark:border-avena dark:bg-centeno-2">
               <!-- Masa: sube desde abajo -->
               <div class="col-start-1 row-start-1 flex h-[82%] flex-col justify-start gap-3 self-end rounded-t-[2rem] bg-miga px-6 pt-5 origin-bottom motion-safe:animate-levar dark:bg-avena">
                 <!-- Burbujas -->
@@ -129,8 +132,31 @@
             </div>
           </figure>
 
+          <!-- Sello giratorio y etiquetas que flotan -->
+          <div class="flex flex-col items-center gap-5" aria-hidden="true">
+            <!-- Sello: el texto gira (animate-girar) y la espiga del centro se queda quieta; los dos en la misma celda -->
+            <div class="grid size-24 place-items-center md:size-28">
+              <svg class="col-start-1 row-start-1 size-full text-corteza motion-safe:animate-girar dark:text-trigo" viewBox="0 0 100 100">
+                <defs><path id="circulo-sello" d="M50 50m-39 0a39 39 0 1 1 78 0a39 39 0 1 1-78 0"/></defs>
+                <text class="font-sans" font-size="9" font-weight="700" letter-spacing="1" fill="currentColor"><textPath href="#circulo-sello" textLength="240" lengthAdjust="spacingAndGlyphs">SIN PRISAS · SIN PRISAS · SIN PRISAS ·</textPath></text>
+              </svg>
+              <svg class="col-start-1 row-start-1 size-9 text-horno" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 3v18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <ellipse cx="9" cy="8" rx="2.2" ry="3.4" transform="rotate(-30 9 8)"/><ellipse cx="15" cy="8" rx="2.2" ry="3.4" transform="rotate(30 15 8)"/>
+                <ellipse cx="9" cy="13" rx="2.2" ry="3.4" transform="rotate(-30 9 13)"/><ellipse cx="15" cy="13" rx="2.2" ry="3.4" transform="rotate(30 15 13)"/>
+                <ellipse cx="12" cy="4" rx="1.8" ry="3"/>
+              </svg>
+            </div>
+            <p class="flex flex-col items-center rounded-2xl border-2 border-corteza bg-harina px-3 py-2 shadow-sello motion-safe:animate-flotar dark:border-centeno-3 dark:bg-centeno-2 dark:shadow-none">
+              <span class="font-display text-xl font-bold">23 °C</span><span class="text-[0.65rem] font-bold tracking-widest uppercase">cocina</span>
+            </p>
+            <p class="flex flex-col items-center rounded-2xl bg-corteza px-3 py-2 text-harina motion-safe:animate-flotar motion-safe:retardo-1200 dark:bg-trigo dark:text-corteza">
+              <span class="font-display text-xl font-bold">6 h</span><span class="text-[0.65rem] font-bold tracking-widest uppercase">refresco</span>
+            </p>
+          </div>
+
           <!-- Ficha de lectura -->
-          <div class="w-full max-w-64 rounded-tarjeta border-2 border-corteza bg-harina p-5 shadow-sello dark:border-centeno-3 dark:bg-centeno-2 dark:shadow-none">
+          <div class="col-span-2 w-full max-w-72 justify-self-center rounded-tarjeta transition-transform duration-300 hover:-rotate-1 lg:justify-self-end border-2 border-corteza bg-harina p-5 shadow-sello dark:border-centeno-3 dark:bg-centeno-2 dark:shadow-none">
             <p class="text-xs font-bold tracking-widest text-corteza-suave uppercase dark:text-avena">Rigoberta · hace 6 h</p>
             <p class="mt-1 font-display text-cifra font-bold">×2,1</p>
             <p class="mt-1 flex items-center gap-2 font-bold"><span class="size-3 rounded-full bg-punto" aria-hidden="true"></span>En su punto</p>
@@ -138,26 +164,35 @@
           </div>
         </div>
       </section>
+      <!-- ============ CINTA DE PANES (decorativa) ============ -->
+      <!-- La lista va dos veces y el hueco entre copias es padding (pr-8), no gap, para que el bucle no salte -->
+      <div class="overflow-hidden border-t-2 border-corteza bg-trigo py-4 text-corteza dark:border-centeno-3" aria-hidden="true">
+        <div class="flex w-max motion-safe:animate-deslizar">
+          <ul class="flex shrink-0 items-center gap-8 pr-8 font-display text-3xl italic md:text-4xl"><li class="flex items-center gap-8">Hogaza<svg class="size-5 shrink-0 text-horno" viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="12" rx="5" ry="9" transform="rotate(30 12 12)"/></svg></li><li class="flex items-center gap-8">Chapata<svg class="size-5 shrink-0 text-horno" viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="12" rx="5" ry="9" transform="rotate(30 12 12)"/></svg></li><li class="flex items-center gap-8">Centeno<svg class="size-5 shrink-0 text-horno" viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="12" rx="5" ry="9" transform="rotate(30 12 12)"/></svg></li><li class="flex items-center gap-8">Espelta<svg class="size-5 shrink-0 text-horno" viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="12" rx="5" ry="9" transform="rotate(30 12 12)"/></svg></li><li class="flex items-center gap-8">Pan de molde<svg class="size-5 shrink-0 text-horno" viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="12" rx="5" ry="9" transform="rotate(30 12 12)"/></svg></li><li class="flex items-center gap-8">Focaccia<svg class="size-5 shrink-0 text-horno" viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="12" rx="5" ry="9" transform="rotate(30 12 12)"/></svg></li><li class="flex items-center gap-8">Brioche<svg class="size-5 shrink-0 text-horno" viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="12" rx="5" ry="9" transform="rotate(30 12 12)"/></svg></li><li class="flex items-center gap-8">Pan de pueblo<svg class="size-5 shrink-0 text-horno" viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="12" rx="5" ry="9" transform="rotate(30 12 12)"/></svg></li></ul>
+          <ul class="flex shrink-0 items-center gap-8 pr-8 font-display text-3xl italic md:text-4xl"><li class="flex items-center gap-8">Hogaza<svg class="size-5 shrink-0 text-horno" viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="12" rx="5" ry="9" transform="rotate(30 12 12)"/></svg></li><li class="flex items-center gap-8">Chapata<svg class="size-5 shrink-0 text-horno" viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="12" rx="5" ry="9" transform="rotate(30 12 12)"/></svg></li><li class="flex items-center gap-8">Centeno<svg class="size-5 shrink-0 text-horno" viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="12" rx="5" ry="9" transform="rotate(30 12 12)"/></svg></li><li class="flex items-center gap-8">Espelta<svg class="size-5 shrink-0 text-horno" viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="12" rx="5" ry="9" transform="rotate(30 12 12)"/></svg></li><li class="flex items-center gap-8">Pan de molde<svg class="size-5 shrink-0 text-horno" viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="12" rx="5" ry="9" transform="rotate(30 12 12)"/></svg></li><li class="flex items-center gap-8">Focaccia<svg class="size-5 shrink-0 text-horno" viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="12" rx="5" ry="9" transform="rotate(30 12 12)"/></svg></li><li class="flex items-center gap-8">Brioche<svg class="size-5 shrink-0 text-horno" viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="12" rx="5" ry="9" transform="rotate(30 12 12)"/></svg></li><li class="flex items-center gap-8">Pan de pueblo<svg class="size-5 shrink-0 text-horno" viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="12" rx="5" ry="9" transform="rotate(30 12 12)"/></svg></li></ul>
+        </div>
+      </div>
+
       <!-- ============ CÓMO FUNCIONA ============ -->
       <section id="como" class="border-y-2 border-corteza bg-corteza text-harina dark:border-centeno-3 dark:bg-centeno-2">
         <div class="mx-auto max-w-pagina px-5 py-seccion md:px-8 lg:py-seccion-lg">
           <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-            <h2 class="font-display text-5xl leading-none font-bold md:text-6xl">Harina, agua <em class="font-medium text-trigo">y paciencia.</em></h2>
+            <h2 class="font-display text-5xl motion-safe:revelar leading-none font-bold md:text-6xl">Harina, agua <em class="font-medium text-trigo">y paciencia.</em></h2>
             <p class="max-w-sm text-avena">La paciencia la pones tú. De acordarte de todo lo demás nos encargamos nosotros.</p>
           </div>
 
           <ol class="mt-12 grid gap-5 md:grid-cols-3">
-            <li class="flex flex-col rounded-tarjeta border-2 border-centeno-3 p-6">
+            <li class="flex flex-col rounded-tarjeta transition-transform duration-300 hover:-translate-y-1 motion-safe:revelar border-2 border-centeno-3 p-6">
               <span class="font-display text-5xl font-bold text-trigo italic">1.</span>
               <h3 class="mt-4 text-xl font-bold">Dale nombre</h3>
               <p class="mt-2 text-avena">Registra tu masa madre: harina, proporción del refresco y dónde vive. La nuestra se llama Rigoberta.</p>
             </li>
-            <li class="flex flex-col rounded-tarjeta border-2 border-centeno-3 p-6">
+            <li class="flex flex-col rounded-tarjeta transition-transform duration-300 hover:-translate-y-1 motion-safe:revelar border-2 border-centeno-3 p-6">
               <span class="font-display text-5xl font-bold text-trigo italic">2.</span>
               <h3 class="mt-4 text-xl font-bold">Haz una foto al tarro</h3>
               <p class="mt-2 text-avena">Marca el nivel con una goma al refrescar. Con la foto, Fermento calcula cuánto ha subido.</p>
             </li>
-            <li class="flex flex-col rounded-tarjeta bg-trigo p-6 text-corteza">
+            <li class="flex flex-col rounded-tarjeta transition-transform duration-300 hover:-translate-y-1 motion-safe:revelar bg-trigo p-6 text-corteza">
               <span class="font-display text-5xl font-bold italic">3.</span>
               <h3 class="mt-4 text-xl font-bold">Hornea a tu hora</h3>
               <p class="mt-2 text-corteza/80">Dinos cuándo quieres el pan y te damos la cuenta atrás, paso a paso, con avisos.</p>
@@ -171,38 +206,48 @@
         <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div class="lg:col-span-7">
             <p class="text-sm font-bold tracking-widest text-horno-oscuro uppercase dark:text-trigo">Planificador de horneado</p>
-            <h2 class="mt-3 font-display text-5xl leading-none font-bold md:text-6xl">Pan el sábado a la una. <em class="font-medium">Empieza el viernes.</em></h2>
+            <h2 class="mt-3 font-display text-5xl motion-safe:revelar leading-none font-bold md:text-6xl">Pan el sábado a la una. <em class="font-medium">Empieza el viernes.</em></h2>
           </div>
           <p class="text-corteza-suave lg:col-span-5 dark:text-avena">Fermento cuenta hacia atrás desde la hora en que quieres el pan, y ajusta los tiempos de levado a la temperatura de tu cocina.</p>
         </div>
 
         <!-- Línea de tiempo: en móvil es una lista (hora | paso); desde lg, 7 columnas en horizontal -->
-        <ol class="mt-12 grid gap-3 lg:grid-cols-7 lg:gap-2">
-          <li class="grid grid-cols-[5.5rem_1fr] items-start gap-4 rounded-tarjeta bg-harina-2 p-4 lg:grid-cols-1 lg:gap-6 dark:bg-centeno-2">
+        <!-- En escritorio, una línea con un punto por paso; cada tramo se «llena» al hacer scroll -->
+        <div class="mt-12 hidden grid-cols-7 gap-2 lg:grid" aria-hidden="true">
+          <span class="flex items-center gap-2"><span class="size-3 shrink-0 rounded-full border-2 border-corteza dark:border-harina"></span><span class="h-0.5 flex-1 origin-left bg-corteza motion-safe:revelar-llenar dark:bg-avena"></span></span>
+          <span class="flex items-center gap-2"><span class="size-3 shrink-0 rounded-full border-2 border-corteza dark:border-harina"></span><span class="h-0.5 flex-1 origin-left bg-corteza motion-safe:revelar-llenar dark:bg-avena"></span></span>
+          <span class="flex items-center gap-2"><span class="size-3 shrink-0 rounded-full border-2 border-corteza dark:border-harina"></span><span class="h-0.5 flex-1 origin-left bg-corteza motion-safe:revelar-llenar dark:bg-avena"></span></span>
+          <span class="flex items-center gap-2"><span class="size-3 shrink-0 rounded-full border-2 border-corteza dark:border-harina"></span><span class="h-0.5 flex-1 origin-left bg-corteza motion-safe:revelar-llenar dark:bg-avena"></span></span>
+          <span class="flex items-center gap-2"><span class="size-3 shrink-0 rounded-full border-2 border-corteza dark:border-harina"></span><span class="h-0.5 flex-1 origin-left bg-corteza motion-safe:revelar-llenar dark:bg-avena"></span></span>
+          <span class="flex items-center gap-2"><span class="size-3 shrink-0 rounded-full border-2 border-corteza dark:border-harina"></span><span class="h-0.5 flex-1 origin-left bg-corteza motion-safe:revelar-llenar dark:bg-avena"></span></span>
+          <span class="flex items-center"><span class="size-4 rounded-full bg-horno motion-safe:animate-pulse"></span></span>
+        </div>
+        <ol class="mt-12 grid gap-3 lg:mt-4 lg:grid-cols-7 lg:gap-2">
+          <li class="grid grid-cols-[5.5rem_1fr] items-start gap-4 rounded-tarjeta transition-transform duration-300 hover:-translate-y-1 motion-safe:revelar bg-harina-2 p-4 lg:grid-cols-1 lg:gap-6 dark:bg-centeno-2">
             <p class="font-display text-xl font-bold"><span class="block text-xs font-sans font-bold tracking-widest text-corteza-suave uppercase dark:text-avena">Vie</span>22:00</p>
             <p><span class="block font-bold">Refresco</span><span class="text-sm text-corteza-suave dark:text-avena">1:2:2, a temperatura ambiente</span></p>
           </li>
-          <li class="grid grid-cols-[5.5rem_1fr] items-start gap-4 rounded-tarjeta bg-harina-2 p-4 lg:grid-cols-1 lg:gap-6 dark:bg-centeno-2">
+          <li class="grid grid-cols-[5.5rem_1fr] items-start gap-4 rounded-tarjeta transition-transform duration-300 hover:-translate-y-1 motion-safe:revelar bg-harina-2 p-4 lg:grid-cols-1 lg:gap-6 dark:bg-centeno-2">
             <p class="font-display text-xl font-bold"><span class="block text-xs font-sans font-bold tracking-widest text-corteza-suave uppercase dark:text-avena">Sáb</span>06:30</p>
             <p><span class="block font-bold">Autólisis</span><span class="text-sm text-corteza-suave dark:text-avena">Harina y agua, 45 min</span></p>
           </li>
-          <li class="grid grid-cols-[5.5rem_1fr] items-start gap-4 rounded-tarjeta bg-harina-2 p-4 lg:grid-cols-1 lg:gap-6 dark:bg-centeno-2">
+          <li class="grid grid-cols-[5.5rem_1fr] items-start gap-4 rounded-tarjeta transition-transform duration-300 hover:-translate-y-1 motion-safe:revelar bg-harina-2 p-4 lg:grid-cols-1 lg:gap-6 dark:bg-centeno-2">
             <p class="font-display text-xl font-bold"><span class="block text-xs font-sans font-bold tracking-widest text-corteza-suave uppercase dark:text-avena">Sáb</span>07:15</p>
             <p><span class="block font-bold">Amasado</span><span class="text-sm text-corteza-suave dark:text-avena">Masa madre y sal</span></p>
           </li>
-          <li class="grid grid-cols-[5.5rem_1fr] items-start gap-4 rounded-tarjeta bg-harina-2 p-4 lg:grid-cols-1 lg:gap-6 dark:bg-centeno-2">
+          <li class="grid grid-cols-[5.5rem_1fr] items-start gap-4 rounded-tarjeta transition-transform duration-300 hover:-translate-y-1 motion-safe:revelar bg-harina-2 p-4 lg:grid-cols-1 lg:gap-6 dark:bg-centeno-2">
             <p class="font-display text-xl font-bold"><span class="block text-xs font-sans font-bold tracking-widest text-corteza-suave uppercase dark:text-avena">Sáb</span>07:45</p>
             <p><span class="block font-bold">Pliegues</span><span class="text-sm text-corteza-suave dark:text-avena">4 tandas, cada 30 min</span></p>
           </li>
-          <li class="grid grid-cols-[5.5rem_1fr] items-start gap-4 rounded-tarjeta bg-harina-2 p-4 lg:grid-cols-1 lg:gap-6 dark:bg-centeno-2">
+          <li class="grid grid-cols-[5.5rem_1fr] items-start gap-4 rounded-tarjeta transition-transform duration-300 hover:-translate-y-1 motion-safe:revelar bg-harina-2 p-4 lg:grid-cols-1 lg:gap-6 dark:bg-centeno-2">
             <p class="font-display text-xl font-bold"><span class="block text-xs font-sans font-bold tracking-widest text-corteza-suave uppercase dark:text-avena">Sáb</span>10:45</p>
             <p><span class="block font-bold">Formado</span><span class="text-sm text-corteza-suave dark:text-avena">Al banneton, 1 h</span></p>
           </li>
-          <li class="grid grid-cols-[5.5rem_1fr] items-start gap-4 rounded-tarjeta bg-harina-2 p-4 lg:grid-cols-1 lg:gap-6 dark:bg-centeno-2">
+          <li class="grid grid-cols-[5.5rem_1fr] items-start gap-4 rounded-tarjeta transition-transform duration-300 hover:-translate-y-1 motion-safe:revelar bg-harina-2 p-4 lg:grid-cols-1 lg:gap-6 dark:bg-centeno-2">
             <p class="font-display text-xl font-bold"><span class="block text-xs font-sans font-bold tracking-widest text-corteza-suave uppercase dark:text-avena">Sáb</span>11:45</p>
             <p><span class="block font-bold">Precalentar</span><span class="text-sm text-corteza-suave dark:text-avena">Horno a 250 °C con la olla</span></p>
           </li>
-          <li class="grid grid-cols-[5.5rem_1fr] items-start gap-4 rounded-tarjeta bg-horno p-4 text-harina lg:grid-cols-1 lg:gap-6">
+          <li class="grid grid-cols-[5.5rem_1fr] items-start gap-4 rounded-tarjeta transition-transform duration-300 hover:-translate-y-1 motion-safe:revelar bg-horno p-4 text-harina lg:grid-cols-1 lg:gap-6">
             <p class="font-display text-xl font-bold"><span class="block text-xs font-sans font-bold tracking-widest uppercase">Sáb</span>12:15</p>
             <p><span class="block font-bold">Al horno</span><span class="text-sm">20 min tapado + 25 sin tapa. A la una, pan.</span></p>
           </li>
@@ -211,34 +256,35 @@
       <!-- ============ LA APP (BENTO) ============ -->
       <section id="app" class="border-y-2 border-corteza bg-harina-2 dark:border-centeno-3 dark:bg-centeno-2/50">
         <div class="mx-auto max-w-pagina px-5 py-seccion md:px-8 lg:py-seccion-lg">
-          <h2 class="max-w-3xl font-display text-5xl leading-none font-bold md:text-6xl">Todo lo que tu masa madre <em class="font-medium text-horno-oscuro dark:text-trigo">no te dice.</em></h2>
+          <h2 class="max-w-3xl font-display text-5xl motion-safe:revelar leading-none font-bold md:text-6xl">Todo lo que tu masa madre <em class="font-medium text-horno-oscuro dark:text-trigo">no te dice.</em></h2>
 
           <!-- Rejilla tipo «bento»: 1 columna en móvil, 6 en tableta, 12 en escritorio -->
           <div class="mt-12 grid gap-4 md:grid-cols-6 lg:grid-cols-12">
             <!-- Refrescos según temperatura: ocupa dos filas en escritorio -->
-            <article class="flex flex-col rounded-tarjeta bg-corteza p-6 text-harina md:col-span-6 md:p-8 lg:col-span-7 lg:row-span-2 dark:bg-centeno-3">
+            <article class="flex flex-col rounded-tarjeta transition-transform duration-300 hover:-translate-y-1 motion-safe:revelar bg-corteza p-6 text-harina md:col-span-6 md:p-8 lg:col-span-7 lg:row-span-2 dark:bg-centeno-3">
               <h3 class="text-2xl font-bold">Refrescos según tu cocina</h3>
               <p class="mt-2 text-avena">Con calor fermenta antes y con frío, después. Fermento mira la temperatura y mueve el aviso.</p>
+              <p class="mt-8 flex flex-wrap items-baseline gap-x-3 font-display text-cifra font-bold">23 °C <span class="text-2xl font-medium text-trigo italic">→ refresca cada 8 h</span></p>
               <!-- Tabla visual: temperatura | barra de horas | horas -->
               <ul class="mt-8 flex flex-1 flex-col justify-end gap-4">
                 <li class="grid grid-cols-[3.5rem_1fr_3rem] items-center gap-3">
                   <span class="font-display text-lg font-bold">18 °C</span>
-                  <span class="h-3 rounded-full bg-centeno-3 dark:bg-centeno-2"><span class="block h-full w-full rounded-full bg-dormida"></span></span>
+                  <span class="h-3 rounded-full bg-centeno-3 dark:bg-centeno-2"><span class="block h-full w-full origin-left rounded-full bg-dormida motion-safe:revelar-llenar"></span></span>
                   <span class="text-right text-sm font-bold tabular-nums">12 h</span>
                 </li>
                 <li class="grid grid-cols-[3.5rem_1fr_3rem] items-center gap-3">
                   <span class="font-display text-lg font-bold">21 °C</span>
-                  <span class="h-3 rounded-full bg-centeno-3 dark:bg-centeno-2"><span class="block h-full w-[75%] rounded-full bg-despierta"></span></span>
+                  <span class="h-3 rounded-full bg-centeno-3 dark:bg-centeno-2"><span class="block h-full w-[75%] origin-left rounded-full bg-despierta motion-safe:revelar-llenar"></span></span>
                   <span class="text-right text-sm font-bold tabular-nums">9 h</span>
                 </li>
                 <li class="grid grid-cols-[3.5rem_1fr_3rem] items-center gap-3">
                   <span class="font-display text-lg font-bold">24 °C</span>
-                  <span class="h-3 rounded-full bg-centeno-3 dark:bg-centeno-2"><span class="block h-full w-[58%] rounded-full bg-punto"></span></span>
+                  <span class="h-3 rounded-full bg-centeno-3 dark:bg-centeno-2"><span class="block h-full w-[58%] origin-left rounded-full bg-punto motion-safe:revelar-llenar"></span></span>
                   <span class="text-right text-sm font-bold tabular-nums">7 h</span>
                 </li>
                 <li class="grid grid-cols-[3.5rem_1fr_3rem] items-center gap-3">
                   <span class="font-display text-lg font-bold">27 °C</span>
-                  <span class="h-3 rounded-full bg-centeno-3 dark:bg-centeno-2"><span class="block h-full w-[42%] rounded-full bg-pasada"></span></span>
+                  <span class="h-3 rounded-full bg-centeno-3 dark:bg-centeno-2"><span class="block h-full w-[42%] origin-left rounded-full bg-pasada motion-safe:revelar-llenar"></span></span>
                   <span class="text-right text-sm font-bold tabular-nums">5 h</span>
                 </li>
               </ul>
@@ -246,7 +292,7 @@
             </article>
 
             <!-- Aviso -->
-            <article class="rounded-tarjeta bg-trigo p-6 text-corteza md:col-span-3 lg:col-span-5">
+            <article class="rounded-tarjeta transition-transform duration-300 hover:-translate-y-1 motion-safe:revelar bg-trigo p-6 text-corteza md:col-span-3 lg:col-span-5">
               <h3 class="text-2xl font-bold">Avisos que llegan a tiempo</h3>
               <p class="mt-2 text-corteza/80">Ni antes, cuando aún no ha subido, ni después, cuando ya se ha venido abajo.</p>
               <div class="mt-6 flex items-start gap-3 rounded-2xl bg-harina p-4 shadow-sello">
@@ -259,7 +305,7 @@
             </article>
 
             <!-- Calculadora -->
-            <article class="rounded-tarjeta border-2 border-corteza bg-harina p-6 md:col-span-3 lg:col-span-5 dark:border-centeno-3 dark:bg-centeno">
+            <article class="rounded-tarjeta transition-transform duration-300 hover:-translate-y-1 motion-safe:revelar border-2 border-corteza bg-harina p-6 md:col-span-3 lg:col-span-5 dark:border-centeno-3 dark:bg-centeno">
               <h3 class="text-2xl font-bold">Calculadora de hidratación</h3>
               <dl class="mt-5 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
                 <dt class="text-corteza-suave dark:text-avena">Harina</dt><dd class="text-right font-bold tabular-nums">500 g</dd>
@@ -274,7 +320,7 @@
             </article>
 
             <!-- Diario -->
-            <article class="rounded-tarjeta border-2 border-corteza bg-harina p-6 md:col-span-3 lg:col-span-4 dark:border-centeno-3 dark:bg-centeno">
+            <article class="rounded-tarjeta transition-transform duration-300 hover:-translate-y-1 motion-safe:revelar border-2 border-corteza bg-harina p-6 md:col-span-3 lg:col-span-4 dark:border-centeno-3 dark:bg-centeno">
               <h3 class="text-2xl font-bold">Diario de horneadas</h3>
               <p class="mt-2 text-corteza-suave dark:text-avena">Apunta qué cambiaste y cómo salió.</p>
               <ul class="mt-5 flex flex-col gap-2 text-sm">
@@ -285,7 +331,7 @@
             </article>
 
             <!-- Vacaciones -->
-            <article class="flex flex-col justify-between gap-6 rounded-tarjeta border-2 border-corteza bg-harina p-6 md:col-span-3 lg:col-span-8 lg:flex-row lg:items-center dark:border-centeno-3 dark:bg-centeno">
+            <article class="flex flex-col justify-between gap-6 rounded-tarjeta transition-transform duration-300 hover:-translate-y-1 motion-safe:revelar border-2 border-corteza bg-harina p-6 md:col-span-3 lg:col-span-8 lg:flex-row lg:items-center dark:border-centeno-3 dark:bg-centeno">
               <div>
                 <h3 class="text-2xl font-bold">Modo vacaciones</h3>
                 <p class="mt-2 max-w-md text-corteza-suave dark:text-avena">¿Te vas una semana? Te decimos cómo dejarla en la nevera y cómo despertarla al volver.</p>
@@ -300,9 +346,9 @@
 
       <!-- ============ PRECIOS ============ -->
       <section id="precios" class="mx-auto max-w-pagina px-5 py-seccion md:px-8 lg:py-seccion-lg">
-        <h2 class="font-display text-5xl leading-none font-bold md:text-6xl">Precios <em class="font-medium">de barra de pan.</em></h2>
+        <h2 class="font-display text-5xl motion-safe:revelar leading-none font-bold md:text-6xl">Precios <em class="font-medium">de barra de pan.</em></h2>
         <div class="mt-12 grid gap-5 md:grid-cols-2">
-          <article class="flex flex-col rounded-tarjeta border-2 border-corteza p-6 md:p-8 dark:border-centeno-3">
+          <article class="flex flex-col rounded-tarjeta transition-transform duration-300 hover:-translate-y-1 motion-safe:revelar border-2 border-corteza p-6 md:p-8 dark:border-centeno-3">
             <h3 class="font-display text-3xl font-bold italic">Miga</h3>
             <p class="mt-4"><span class="font-display text-cifra font-bold">0 €</span></p>
             <ul class="mt-6 flex flex-1 flex-col gap-3">
@@ -312,7 +358,7 @@
             </ul>
             <a href="#descargar" class="mt-8 inline-flex justify-center rounded-full border-2 border-corteza px-6 py-3 font-bold transition-colors hover:bg-corteza hover:text-harina dark:border-harina dark:hover:bg-harina dark:hover:text-corteza">Empezar gratis</a>
           </article>
-          <article class="flex flex-col rounded-tarjeta bg-corteza p-6 text-harina shadow-horno md:p-8 dark:bg-centeno-3">
+          <article class="flex flex-col rounded-tarjeta transition-transform duration-300 hover:-translate-y-1 motion-safe:revelar bg-corteza p-6 text-harina shadow-horno md:p-8 lg:rotate-1 lg:hover:rotate-0 dark:bg-centeno-3">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <h3 class="font-display text-3xl font-bold italic">Corteza</h3>
               <span class="rounded-full bg-trigo px-3 py-1 text-xs font-bold text-corteza">Si horneas cada semana</span>
@@ -330,7 +376,7 @@
 
       <!-- ============ PREGUNTAS ============ -->
       <section id="preguntas" class="mx-auto grid max-w-pagina gap-8 px-5 pb-seccion md:px-8 lg:grid-cols-12 lg:pb-seccion-lg">
-        <h2 class="font-display text-5xl leading-none font-bold md:text-6xl lg:col-span-4">Dudas <em class="font-medium">de obrador.</em></h2>
+        <h2 class="font-display text-5xl motion-safe:revelar leading-none font-bold md:text-6xl lg:col-span-4">Dudas <em class="font-medium">de obrador.</em></h2>
         <div class="flex flex-col gap-3 lg:col-span-8">
           <details class="group rounded-tarjeta border-2 border-corteza p-5 open:bg-harina-2 dark:border-centeno-3 dark:open:bg-centeno-2" open>
             <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold">
@@ -358,10 +404,30 @@
 
       <!-- ============ LLAMADA FINAL ============ -->
       <section id="descargar" class="px-5 pb-seccion md:px-8 lg:pb-seccion-lg">
-        <div class="mx-auto flex max-w-pagina flex-col items-start gap-8 rounded-tarjeta bg-trigo p-8 text-corteza md:p-12 lg:flex-row lg:items-end lg:justify-between">
-          <h2 class="font-display text-titular font-bold">El sábado, <em class="font-medium">pan.</em></h2>
+        <!-- Grid: titular | hogaza | botón en escritorio; una columna en móvil -->
+        <div class="mx-auto grid max-w-pagina items-center gap-8 rounded-tarjeta bg-trigo p-8 text-corteza md:p-12 lg:grid-cols-[1fr_auto_auto] lg:gap-12">
+          <h2 class="font-display text-titular font-bold motion-safe:revelar lg:text-7xl">El sábado, <em class="font-medium">pan.</em></h2>
+
+          <!-- Hogaza recién salida: tres volutas de vapor (animate-vapor, desfasadas) sobre un SVG -->
+          <figure class="flex flex-col items-center justify-self-center" aria-hidden="true">
+            <div class="flex h-14 items-end gap-6 text-corteza/60">
+              <svg class="h-12 w-4 motion-safe:animate-vapor" viewBox="0 0 16 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8 46c-6-7 6-12 0-20s6-14 0-24"/></svg>
+              <svg class="h-12 w-4 motion-safe:animate-vapor motion-safe:retardo-1000" viewBox="0 0 16 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8 46c-6-7 6-12 0-20s6-14 0-24"/></svg>
+              <svg class="h-12 w-4 motion-safe:animate-vapor motion-safe:retardo-2000" viewBox="0 0 16 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8 46c-6-7 6-12 0-20s6-14 0-24"/></svg>
+            </div>
+            <svg class="w-56 md:w-64" viewBox="0 0 220 120">
+              <path class="fill-horno" d="M14 100C10 52 58 18 110 18s100 34 96 82z"/>
+              <path class="fill-horno-oscuro" d="M14 100c40 8 152 8 192 0l-2 6c-40 8-148 8-188 0z"/>
+              <path class="stroke-harina" d="M62 48c26-12 70-12 96 0M70 66c24-10 56-10 80 0" fill="none" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+              <rect class="fill-corteza" x="0" y="104" width="220" height="14" rx="7"/>
+            </svg>
+          </figure>
+
           <div class="flex w-full flex-col gap-3 sm:w-auto">
-            <a href="#" class="inline-flex items-center justify-center gap-2 rounded-full bg-corteza px-7 py-4 font-bold text-harina transition-colors hover:bg-horno-oscuro">Descargar Fermento</a>
+            <a href="#" class="group inline-flex items-center justify-center gap-2 rounded-full bg-corteza px-7 py-4 font-bold text-harina transition-colors hover:bg-horno-oscuro">
+              Descargar Fermento
+              <svg class="size-5 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
             <p class="text-sm font-medium">Gratis para una masa madre · Android e iOS</p>
           </div>
         </div>
