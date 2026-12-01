@@ -83,6 +83,8 @@ Comprobado con Playwright en 360, 768 y 1280 px, en claro y en oscuro: `scrollWi
 1. Un script pequeño en el `<head>` pone la clase **antes de pintar** (lo guardado en `localStorage` o, si no hay nada, el tema del sistema), para que no haya parpadeo.
 2. `tema.js` cambia la clase con el botón, lo guarda y actualiza el `aria-label`.
 
+El fondo y el color de texto de cada tema van en un `div` que envuelve toda la página, no solo en `<body>`: al ver la página incrustada en otra (la vista previa), los estilos de esa página pisaban los de `body` y en oscuro el texto salía negro sobre fondo oscuro.
+
 Criterio de contraste: el texto sobre `trigo` es siempre `corteza`, en los dos temas. Los acentos de texto cambian de tema (`text-horno-oscuro dark:text-trigo`) porque el terracota oscuro no se lee sobre el centeno. La sombra de sello de la ficha se quita en oscuro (`dark:shadow-none`): una sombra corteza sobre un fondo casi negro no se ve y solo ensucia el borde.
 
 ### Animaciones (bonus)

@@ -19,6 +19,10 @@
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
+    <!-- Envoltorio con el fondo y el color del texto de cada tema. No se deja solo en <body>
+         porque si la página se incrusta en otra (una vista previa, un iframe con estilos propios),
+         esos estilos pueden pisar los de body y el texto quedaría negro sobre el fondo oscuro. -->
+    <div class="grano min-h-screen bg-harina font-sans text-corteza antialiased dark:bg-centeno dark:text-harina">
     <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-trigo focus:px-4 focus:py-2 focus:font-bold focus:text-corteza">Saltar al contenido</a>
 
     <!-- ============ CABECERA ============ -->
@@ -446,6 +450,8 @@
         <p class="text-corteza-suave dark:text-avena">Producto ficticio · Proyecto de PWIC, U-tad 2026-27</p>
       </div>
     </footer>
+
+    </div>
 
     <script type="module" src="/src/main.js"></script>
   </body>
