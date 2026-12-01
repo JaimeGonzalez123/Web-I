@@ -60,6 +60,57 @@
   --radius-movil: 2.75rem;
   --shadow-duro: 6px 6px 0 0 var(--color-tinta);
   --shadow-duro-volt: 6px 6px 0 0 var(--color-volt);
+
+  /* ------------------------------------------------------------------------
+     Animaciones (reto bonus)
+     Cada --animate-* registrada aquí crea su utilidad: animate-entrada,
+     animate-crecer y animate-cinta. Los @keyframes van dentro de @theme
+     para que Tailwind solo los incluya en el CSS final si se usan.
+     ------------------------------------------------------------------------ */
+  --animate-entrada: entrada 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-crecer: crecer 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-cinta: cinta 40s linear infinite;
+
+  /* Entrada: sube 1,5 rem desde abajo mientras aparece */
+  @keyframes entrada {
+    from {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Barras de la gráfica: crecen desde su base (origin-bottom) */
+  @keyframes crecer {
+    from {
+      transform: scaleY(0);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+
+  /* Cinta en directo: el contenido está duplicado, así que moverlo
+     la mitad de su ancho deja la segunda copia donde estaba la primera */
+  @keyframes cinta {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Utilidad propia para escalonar las entradas: retardo-100 → 100 ms.
+   --value(integer) acepta cualquier número que se escriba en la clase.
+   -------------------------------------------------------------------------- */
+@utility retardo-* {
+  animation-delay: calc(--value(integer) * 1ms);
 }
 
 /* --------------------------------------------------------------------------

@@ -79,7 +79,7 @@
       <!-- ============ HÉROE ============ -->
       <section class="mx-auto grid max-w-pagina gap-12 px-5 pt-10 pb-seccion md:px-8 md:pt-14 lg:grid-cols-12 lg:items-center lg:gap-8 lg:pb-seccion-lg">
         <div class="lg:col-span-7">
-          <p class="inline-flex items-center gap-2 rounded-full border-2 border-tinta px-3 py-1 text-xs font-bold tracking-widest uppercase dark:border-papel">
+          <p class="inline-flex items-center gap-2 rounded-full border-2 border-tinta px-3 py-1 text-xs font-bold tracking-widest uppercase motion-safe:animate-entrada dark:border-papel">
             <!-- Dos puntos apilados en la misma celda del grid: uno fijo y otro que late -->
             <span class="grid size-2.5" aria-hidden="true">
               <span class="col-start-1 row-start-1 rounded-full bg-lleno opacity-75 motion-safe:animate-ping"></span>
@@ -88,16 +88,16 @@
             En directo · beta en Madrid
           </p>
 
-          <h1 class="mt-6 font-display text-gigante font-black uppercase">
+          <h1 class="mt-6 font-display text-gigante font-black uppercase motion-safe:animate-entrada motion-safe:retardo-100">
             Entrena<br />
             sin <span class="inline-block bg-volt px-2 pt-[0.08em] text-tinta">esperas</span>.
           </h1>
 
-          <p class="mt-6 max-w-xl text-lg text-gris md:text-xl dark:text-niebla">
+          <p class="mt-6 max-w-xl text-lg text-gris md:text-xl dark:text-niebla motion-safe:animate-entrada motion-safe:retardo-200">
             AforoYa te dice cuánta gente hay en tu gimnasio <strong class="font-semibold text-tinta dark:text-papel">ahora mismo</strong> y a qué hora estará más tranquilo. Sin colas en las máquinas, sin ir para nada.
           </p>
 
-          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row motion-safe:animate-entrada motion-safe:retardo-300">
             <a href="https://rafaeljaenhernandez-dev.github.io/PROYECTOS3/mvp/" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 rounded-full bg-volt px-7 py-4 font-semibold text-tinta shadow-duro transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-[8px_8px_0_0_var(--color-tinta)] active:translate-y-0 active:shadow-none dark:shadow-none">
               Probar la demo
               <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -106,7 +106,7 @@
           </div>
 
           <!-- Leyenda del semáforo -->
-          <ul class="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium" aria-label="Qué significa cada color">
+          <ul class="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium motion-safe:animate-entrada motion-safe:retardo-400" aria-label="Qué significa cada color">
             <li class="flex items-center gap-2"><span class="size-3 rounded-full bg-libre" aria-hidden="true"></span>Hay sitio · menos del 40 %</li>
             <li class="flex items-center gap-2"><span class="size-3 rounded-full bg-medio" aria-hidden="true"></span>Normal</li>
             <li class="flex items-center gap-2"><span class="size-3 rounded-full bg-lleno" aria-hidden="true"></span>Lleno · más del 75 %</li>
@@ -114,7 +114,7 @@
         </div>
 
         <!-- Móvil de muestra, hecho solo con utilidades -->
-        <div class="flex justify-center lg:col-span-5 lg:justify-end">
+        <div class="flex justify-center lg:col-span-5 lg:justify-end motion-safe:animate-entrada motion-safe:retardo-300">
           <div class="w-full max-w-80 rounded-movil border-[10px] border-tinta bg-papel-2 p-4 shadow-duro dark:border-tinta-3 dark:bg-tinta-2 dark:shadow-duro-volt" role="img" aria-label="Pantalla de la app: tu gimnasio al 92 %, mejor a las 20:30; Nave 21 al 35 %">
             <div class="flex items-center justify-between px-2 text-xs font-semibold" aria-hidden="true">
               <span>19:02</span>
@@ -159,10 +159,10 @@
         </div>
       </section>
       <!-- ============ CINTA EN DIRECTO ============ -->
-      <!-- La lista va dos veces para que el bucle de la animación no tenga salto -->
+      <!-- La lista va dos veces (y el hueco entre copias es el padding, no gap) para que el bucle no tenga salto -->
       <section class="overflow-hidden border-y-2 border-tinta bg-tinta py-4 text-papel dark:border-volt dark:bg-volt dark:text-tinta" aria-label="Aforo en directo de algunos gimnasios">
-        <div class="flex w-max gap-10 font-display text-2xl font-extrabold tracking-wide uppercase">
-          <ul class="flex shrink-0 gap-10">
+        <div class="flex w-max font-display text-2xl font-extrabold tracking-wide uppercase motion-safe:animate-cinta hover:[animation-play-state:paused]">
+          <ul class="flex shrink-0 gap-10 pr-10">
             <li class="flex items-center gap-3"><span class="size-3 rounded-full bg-libre" aria-hidden="true"></span>Nave 21 · 35 %</li>
             <li class="flex items-center gap-3"><span class="size-3 rounded-full bg-lleno" aria-hidden="true"></span>Gimnasio Chamberí · 92 %</li>
             <li class="flex items-center gap-3"><span class="size-3 rounded-full bg-medio" aria-hidden="true"></span>Box Lavapiés · 61 %</li>
@@ -170,7 +170,7 @@
             <li class="flex items-center gap-3"><span class="size-3 rounded-full bg-lleno" aria-hidden="true"></span>Gimnasio Centro · 88 %</li>
             <li class="flex items-center gap-3"><span class="size-3 rounded-full bg-medio" aria-hidden="true"></span>Distrito Fit Tetuán · 54 %</li>
           </ul>
-          <ul class="flex shrink-0 gap-10" aria-hidden="true">
+          <ul class="flex shrink-0 gap-10 pr-10" aria-hidden="true">
             <li class="flex items-center gap-3"><span class="size-3 rounded-full bg-libre"></span>Nave 21 · 35 %</li>
             <li class="flex items-center gap-3"><span class="size-3 rounded-full bg-lleno"></span>Gimnasio Chamberí · 92 %</li>
             <li class="flex items-center gap-3"><span class="size-3 rounded-full bg-medio"></span>Box Lavapiés · 61 %</li>
@@ -235,22 +235,22 @@
 
           <!-- Gráfica de barras: un grid de 16 columnas (de 7 a 22 h); cada barra crece desde abajo -->
           <ol class="mt-8 grid h-56 grid-cols-16 items-end gap-1 md:h-72 md:gap-2" aria-label="Aforo previsto por horas">
-            <li class="flex h-full flex-col justify-end gap-2"><span class="sr-only">7 h: 30 %</span><span class="h-[30%] rounded-t-md bg-libre"></span></li>
-            <li class="flex h-full flex-col justify-end gap-2"><span class="sr-only">8 h: 46 %</span><span class="h-[46%] rounded-t-md bg-medio"></span></li>
-            <li class="flex h-full flex-col justify-end gap-2"><span class="sr-only">9 h: 38 %</span><span class="h-[38%] rounded-t-md bg-libre"></span></li>
-            <li class="flex h-full flex-col justify-end gap-2"><span class="sr-only">10 h: 25 %</span><span class="h-[25%] rounded-t-md bg-libre"></span></li>
-            <li class="flex h-full flex-col justify-end gap-2"><span class="sr-only">11 h: 30 %</span><span class="h-[30%] rounded-t-md bg-libre"></span></li>
-            <li class="flex h-full flex-col justify-end gap-2"><span class="sr-only">12 h: 42 %</span><span class="h-[42%] rounded-t-md bg-medio"></span></li>
-            <li class="flex h-full flex-col justify-end gap-2"><span class="sr-only">13 h: 55 %</span><span class="h-[55%] rounded-t-md bg-medio"></span></li>
-            <li class="flex h-full flex-col justify-end gap-2"><span class="sr-only">14 h: 48 %</span><span class="h-[48%] rounded-t-md bg-medio"></span></li>
-            <li class="flex h-full flex-col justify-end gap-2"><span class="sr-only">15 h: 35 %</span><span class="h-[35%] rounded-t-md bg-libre"></span></li>
-            <li class="flex h-full flex-col justify-end gap-2"><span class="sr-only">16 h: 44 %</span><span class="h-[44%] rounded-t-md bg-medio"></span></li>
-            <li class="flex h-full flex-col justify-end gap-2"><span class="sr-only">17 h: 70 %</span><span class="h-[70%] rounded-t-md bg-medio"></span></li>
-            <li class="flex h-full flex-col justify-end gap-2"><span class="sr-only">18 h: 86 %</span><span class="h-[86%] rounded-t-md bg-lleno"></span></li>
-            <li class="flex h-full flex-col justify-end gap-2"><span class="sr-only">19 h: 92 %, ahora</span><span class="h-[92%] rounded-t-md bg-lleno outline-2 outline-offset-2 outline-tinta dark:outline-papel"></span></li>
-            <li class="flex h-full flex-col justify-end gap-2"><span class="sr-only">20 h: 38 %, tu mejor hora</span><span class="hidden text-center text-[0.65rem] font-bold leading-none md:block" aria-hidden="true">Tu hora</span><span class="h-[38%] rounded-t-md bg-volt outline-2 outline-offset-2 outline-tinta dark:outline-volt"></span></li>
-            <li class="flex h-full flex-col justify-end gap-2"><span class="sr-only">21 h: 30 %</span><span class="h-[30%] rounded-t-md bg-libre"></span></li>
-            <li class="flex h-full flex-col justify-end gap-2"><span class="sr-only">22 h: 18 %</span><span class="h-[18%] rounded-t-md bg-libre"></span></li>
+            <li class="flex h-full flex-col justify-end gap-2"><span class="sr-only">7 h: 30 %</span><span class="h-[30%] rounded-t-md bg-libre origin-bottom motion-safe:animate-crecer"></span></li>
+            <li class="flex h-full flex-col justify-end gap-2"><span class="sr-only">8 h: 46 %</span><span class="h-[46%] rounded-t-md bg-medio origin-bottom motion-safe:animate-crecer"></span></li>
+            <li class="flex h-full flex-col justify-end gap-2"><span class="sr-only">9 h: 38 %</span><span class="h-[38%] rounded-t-md bg-libre origin-bottom motion-safe:animate-crecer"></span></li>
+            <li class="flex h-full flex-col justify-end gap-2"><span class="sr-only">10 h: 25 %</span><span class="h-[25%] rounded-t-md bg-libre origin-bottom motion-safe:animate-crecer"></span></li>
+            <li class="flex h-full flex-col justify-end gap-2"><span class="sr-only">11 h: 30 %</span><span class="h-[30%] rounded-t-md bg-libre origin-bottom motion-safe:animate-crecer"></span></li>
+            <li class="flex h-full flex-col justify-end gap-2"><span class="sr-only">12 h: 42 %</span><span class="h-[42%] rounded-t-md bg-medio origin-bottom motion-safe:animate-crecer"></span></li>
+            <li class="flex h-full flex-col justify-end gap-2"><span class="sr-only">13 h: 55 %</span><span class="h-[55%] rounded-t-md bg-medio origin-bottom motion-safe:animate-crecer"></span></li>
+            <li class="flex h-full flex-col justify-end gap-2"><span class="sr-only">14 h: 48 %</span><span class="h-[48%] rounded-t-md bg-medio origin-bottom motion-safe:animate-crecer"></span></li>
+            <li class="flex h-full flex-col justify-end gap-2"><span class="sr-only">15 h: 35 %</span><span class="h-[35%] rounded-t-md bg-libre origin-bottom motion-safe:animate-crecer"></span></li>
+            <li class="flex h-full flex-col justify-end gap-2"><span class="sr-only">16 h: 44 %</span><span class="h-[44%] rounded-t-md bg-medio origin-bottom motion-safe:animate-crecer"></span></li>
+            <li class="flex h-full flex-col justify-end gap-2"><span class="sr-only">17 h: 70 %</span><span class="h-[70%] rounded-t-md bg-medio origin-bottom motion-safe:animate-crecer"></span></li>
+            <li class="flex h-full flex-col justify-end gap-2"><span class="sr-only">18 h: 86 %</span><span class="h-[86%] rounded-t-md bg-lleno origin-bottom motion-safe:animate-crecer"></span></li>
+            <li class="flex h-full flex-col justify-end gap-2"><span class="sr-only">19 h: 92 %, ahora</span><span class="h-[92%] rounded-t-md bg-lleno outline-2 outline-offset-2 outline-tinta origin-bottom motion-safe:animate-crecer dark:outline-papel"></span></li>
+            <li class="flex h-full flex-col justify-end gap-2"><span class="sr-only">20 h: 38 %, tu mejor hora</span><span class="hidden text-center text-[0.65rem] font-bold leading-none md:block" aria-hidden="true">Tu hora</span><span class="h-[38%] rounded-t-md bg-volt outline-2 outline-offset-2 outline-tinta origin-bottom motion-safe:animate-crecer dark:outline-volt"></span></li>
+            <li class="flex h-full flex-col justify-end gap-2"><span class="sr-only">21 h: 30 %</span><span class="h-[30%] rounded-t-md bg-libre origin-bottom motion-safe:animate-crecer"></span></li>
+            <li class="flex h-full flex-col justify-end gap-2"><span class="sr-only">22 h: 18 %</span><span class="h-[18%] rounded-t-md bg-libre origin-bottom motion-safe:animate-crecer"></span></li>
           </ol>
           <!-- Eje de horas: mismo grid que las barras para que cada etiqueta quede debajo de la suya -->
           <div class="mt-2 grid grid-cols-16 gap-1 text-center text-xs text-gris tabular-nums md:gap-2 dark:text-niebla" aria-hidden="true">
