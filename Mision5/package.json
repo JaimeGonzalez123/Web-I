@@ -2,7 +2,7 @@
   "name": "mision5-pixel-perfect",
   "private": true,
   "version": "1.0.0",
-  "description": "Landing de AforoYa (aforo de gimnasios en tiempo real) maquetada con Tailwind CSS v4",
+  "description": "Landing de Fermento (app ficticia para cuidar la masa madre) maquetada con Tailwind CSS v4",
   "type": "module",
   "scripts": {
     "dev": "vite",
