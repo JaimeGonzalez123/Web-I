@@ -69,21 +69,21 @@
       <section class="mx-auto grid max-w-pagina gap-14 px-5 pt-10 pb-seccion md:px-8 md:pt-16 lg:grid-cols-12 lg:items-center lg:gap-8 lg:pb-seccion-lg">
         <div class="lg:col-span-7">
           <!-- Etiqueta tipo ticket de panadería -->
-          <p class="inline-flex items-center gap-3 rounded-md border-2 border-dashed border-corteza px-3 py-1.5 text-xs font-bold tracking-widest uppercase dark:border-avena">
+          <p class="inline-flex items-center gap-3 rounded-md border-2 border-dashed border-corteza px-3 py-1.5 text-xs font-bold tracking-widest uppercase motion-safe:animate-entrada dark:border-avena">
             <span>Nº 147</span>
             <span class="h-4 w-px bg-corteza dark:bg-avena" aria-hidden="true"></span>
             <span>Rigoberta · centeno</span>
           </p>
 
-          <h1 class="mt-6 font-display text-titular font-bold tracking-tight">
+          <h1 class="mt-6 font-display text-titular font-bold tracking-tight motion-safe:animate-entrada motion-safe:retardo-100">
             Tu masa madre, <em class="font-medium text-horno-oscuro dark:text-trigo">en su punto.</em>
           </h1>
 
-          <p class="mt-6 max-w-xl text-lg text-corteza-suave md:text-xl dark:text-avena">
+          <p class="mt-6 max-w-xl text-lg text-corteza-suave md:text-xl dark:text-avena motion-safe:animate-entrada motion-safe:retardo-200">
             Fermento te avisa de cuándo refrescarla según la temperatura de tu cocina, mide cuánto ha subido con una foto y planifica tu horneado <strong class="font-bold text-corteza dark:text-harina">hacia atrás</strong>, desde la hora en que quieres el pan.
           </p>
 
-          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row motion-safe:animate-entrada motion-safe:retardo-300">
             <a href="#descargar" class="inline-flex items-center justify-center gap-2 rounded-full bg-corteza px-7 py-4 font-bold text-harina shadow-horno transition-colors hover:bg-horno-oscuro dark:bg-trigo dark:text-corteza dark:hover:bg-harina">
               Descargar gratis
               <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>
@@ -92,7 +92,7 @@
           </div>
 
           <!-- Leyenda de estados -->
-          <ul class="mt-10 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium" aria-label="Estados de la masa madre">
+          <ul class="mt-10 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium motion-safe:animate-entrada motion-safe:retardo-400" aria-label="Estados de la masa madre">
             <li class="flex items-center gap-2"><span class="size-3 rounded-full bg-dormida" aria-hidden="true"></span>Dormida</li>
             <li class="flex items-center gap-2"><span class="size-3 rounded-full bg-despierta" aria-hidden="true"></span>Despierta</li>
             <li class="flex items-center gap-2"><span class="size-3 rounded-full bg-punto" aria-hidden="true"></span>En su punto</li>
@@ -101,7 +101,7 @@
         </div>
 
         <!-- El tarro de Rigoberta, hecho solo con utilidades -->
-        <div class="flex flex-col items-center gap-6 sm:flex-row sm:justify-center lg:col-span-5 lg:flex-col lg:items-end">
+        <div class="flex flex-col items-center gap-6 sm:flex-row sm:justify-center lg:col-span-5 lg:flex-col lg:items-end motion-safe:animate-entrada motion-safe:retardo-300">
           <figure class="flex flex-col items-center" role="img" aria-label="Tarro de masa madre: ha subido 2,1 veces desde el último refresco y está en su punto">
             <!-- Tapa -->
             <span class="h-5 w-40 rounded-t-xl bg-corteza dark:bg-avena" aria-hidden="true"></span>
@@ -109,16 +109,16 @@
             <!-- Cristal: un grid de una sola celda donde se apilan la masa y la marca del refresco -->
             <div class="grid h-72 w-52 overflow-hidden rounded-tarro rounded-t-2xl border-4 border-corteza bg-harina-2/60 shadow-horno dark:border-avena dark:bg-centeno-2">
               <!-- Masa: sube desde abajo -->
-              <div class="col-start-1 row-start-1 flex h-[82%] flex-col justify-start gap-3 self-end rounded-t-[2rem] bg-miga px-6 pt-5 dark:bg-avena">
+              <div class="col-start-1 row-start-1 flex h-[82%] flex-col justify-start gap-3 self-end rounded-t-[2rem] bg-miga px-6 pt-5 origin-bottom motion-safe:animate-levar dark:bg-avena">
                 <!-- Burbujas -->
                 <div class="flex justify-between" aria-hidden="true">
-                  <span class="size-3 rounded-full bg-harina dark:bg-centeno-3"></span>
-                  <span class="size-2 rounded-full bg-harina dark:bg-centeno-3"></span>
-                  <span class="size-4 rounded-full bg-harina dark:bg-centeno-3"></span>
+                  <span class="size-3 rounded-full bg-harina motion-safe:animate-burbuja dark:bg-centeno-3"></span>
+                  <span class="size-2 rounded-full bg-harina motion-safe:animate-burbuja motion-safe:retardo-700 dark:bg-centeno-3"></span>
+                  <span class="size-4 rounded-full bg-harina motion-safe:animate-burbuja motion-safe:retardo-1400 dark:bg-centeno-3"></span>
                 </div>
                 <div class="flex justify-around" aria-hidden="true">
-                  <span class="size-2 rounded-full bg-harina dark:bg-centeno-3"></span>
-                  <span class="size-3 rounded-full bg-harina dark:bg-centeno-3"></span>
+                  <span class="size-2 rounded-full bg-harina motion-safe:animate-burbuja motion-safe:retardo-1000 dark:bg-centeno-3"></span>
+                  <span class="size-3 rounded-full bg-harina motion-safe:animate-burbuja motion-safe:retardo-400 dark:bg-centeno-3"></span>
                 </div>
               </div>
               <!-- Marca de la goma: dónde estaba la masa al refrescar. z-10 la pone encima de la masa,

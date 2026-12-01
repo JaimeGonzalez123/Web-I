@@ -66,6 +66,60 @@
   --radius-tarro: 3rem;
   --shadow-horno: 0 24px 48px -24px oklch(0.28 0.045 45 / 0.45);
   --shadow-sello: 4px 4px 0 0 var(--color-corteza);
+  /* ------------------------------------------------------------------------
+     Animaciones (reto bonus)
+     Cada --animate-* registrada aquí crea su utilidad: animate-entrada,
+     animate-levar y animate-burbuja. Los @keyframes van dentro de @theme
+     para que Tailwind solo los incluya en el CSS final si se usan.
+     ------------------------------------------------------------------------ */
+  --animate-entrada: entrada 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-levar: levar 2.4s cubic-bezier(0.33, 1, 0.68, 1) both;
+  --animate-burbuja: burbuja 3s ease-in infinite;
+
+  /* Entrada: sube 1,5 rem desde abajo mientras aparece */
+  @keyframes entrada {
+    from {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Levar: la masa del tarro sube desde la mitad hasta su altura (con origin-bottom) */
+  @keyframes levar {
+    from {
+      transform: scaleY(0.5);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+
+  /* Burbuja: sube un poco y se desvanece, en bucle */
+  @keyframes burbuja {
+    0% {
+      opacity: 0;
+      transform: translateY(0.5rem) scale(0.6);
+    }
+    30% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-1.5rem) scale(1);
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Utilidad propia para escalonar animaciones: retardo-100 → 100 ms.
+   --value(integer) acepta cualquier número que se escriba en la clase.
+   -------------------------------------------------------------------------- */
+@utility retardo-* {
+  animation-delay: calc(--value(integer) * 1ms);
 }
 
 /* --------------------------------------------------------------------------
