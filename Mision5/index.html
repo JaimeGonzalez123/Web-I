@@ -208,7 +208,178 @@
           </li>
         </ol>
       </section>
+      <!-- ============ LA APP (BENTO) ============ -->
+      <section id="app" class="border-y-2 border-corteza bg-harina-2 dark:border-centeno-3 dark:bg-centeno-2/50">
+        <div class="mx-auto max-w-pagina px-5 py-seccion md:px-8 lg:py-seccion-lg">
+          <h2 class="max-w-3xl font-display text-5xl leading-none font-bold md:text-6xl">Todo lo que tu masa madre <em class="font-medium text-horno-oscuro dark:text-trigo">no te dice.</em></h2>
+
+          <!-- Rejilla tipo «bento»: 1 columna en móvil, 6 en tableta, 12 en escritorio -->
+          <div class="mt-12 grid gap-4 md:grid-cols-6 lg:grid-cols-12">
+            <!-- Refrescos según temperatura: ocupa dos filas en escritorio -->
+            <article class="flex flex-col rounded-tarjeta bg-corteza p-6 text-harina md:col-span-6 md:p-8 lg:col-span-7 lg:row-span-2 dark:bg-centeno-3">
+              <h3 class="text-2xl font-bold">Refrescos según tu cocina</h3>
+              <p class="mt-2 text-avena">Con calor fermenta antes y con frío, después. Fermento mira la temperatura y mueve el aviso.</p>
+              <!-- Tabla visual: temperatura | barra de horas | horas -->
+              <ul class="mt-8 flex flex-1 flex-col justify-end gap-4">
+                <li class="grid grid-cols-[3.5rem_1fr_3rem] items-center gap-3">
+                  <span class="font-display text-lg font-bold">18 °C</span>
+                  <span class="h-3 rounded-full bg-centeno-3 dark:bg-centeno-2"><span class="block h-full w-full rounded-full bg-dormida"></span></span>
+                  <span class="text-right text-sm font-bold tabular-nums">12 h</span>
+                </li>
+                <li class="grid grid-cols-[3.5rem_1fr_3rem] items-center gap-3">
+                  <span class="font-display text-lg font-bold">21 °C</span>
+                  <span class="h-3 rounded-full bg-centeno-3 dark:bg-centeno-2"><span class="block h-full w-[75%] rounded-full bg-despierta"></span></span>
+                  <span class="text-right text-sm font-bold tabular-nums">9 h</span>
+                </li>
+                <li class="grid grid-cols-[3.5rem_1fr_3rem] items-center gap-3">
+                  <span class="font-display text-lg font-bold">24 °C</span>
+                  <span class="h-3 rounded-full bg-centeno-3 dark:bg-centeno-2"><span class="block h-full w-[58%] rounded-full bg-punto"></span></span>
+                  <span class="text-right text-sm font-bold tabular-nums">7 h</span>
+                </li>
+                <li class="grid grid-cols-[3.5rem_1fr_3rem] items-center gap-3">
+                  <span class="font-display text-lg font-bold">27 °C</span>
+                  <span class="h-3 rounded-full bg-centeno-3 dark:bg-centeno-2"><span class="block h-full w-[42%] rounded-full bg-pasada"></span></span>
+                  <span class="text-right text-sm font-bold tabular-nums">5 h</span>
+                </li>
+              </ul>
+              <p class="mt-6 text-sm text-avena">Horas hasta el punto, con un refresco 1:2:2.</p>
+            </article>
+
+            <!-- Aviso -->
+            <article class="rounded-tarjeta bg-trigo p-6 text-corteza md:col-span-3 lg:col-span-5">
+              <h3 class="text-2xl font-bold">Avisos que llegan a tiempo</h3>
+              <p class="mt-2 text-corteza/80">Ni antes, cuando aún no ha subido, ni después, cuando ya se ha venido abajo.</p>
+              <div class="mt-6 flex items-start gap-3 rounded-2xl bg-harina p-4 shadow-sello">
+                <span class="flex h-10 w-8 shrink-0 flex-col justify-end overflow-hidden rounded-b-md rounded-t-sm border-2 border-corteza" aria-hidden="true"><span class="h-4/5 bg-punto"></span></span>
+                <div class="min-w-0">
+                  <p class="text-sm font-bold">Fermento · ahora</p>
+                  <p class="text-sm">Rigoberta está en su punto (×2,1). Tienes 2 horas para usarla.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Calculadora -->
+            <article class="rounded-tarjeta border-2 border-corteza bg-harina p-6 md:col-span-3 lg:col-span-5 dark:border-centeno-3 dark:bg-centeno">
+              <h3 class="text-2xl font-bold">Calculadora de hidratación</h3>
+              <dl class="mt-5 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+                <dt class="text-corteza-suave dark:text-avena">Harina</dt><dd class="text-right font-bold tabular-nums">500 g</dd>
+                <dt class="text-corteza-suave dark:text-avena">Agua</dt><dd class="text-right font-bold tabular-nums">375 g</dd>
+                <dt class="text-corteza-suave dark:text-avena">Masa madre</dt><dd class="text-right font-bold tabular-nums">100 g</dd>
+                <dt class="text-corteza-suave dark:text-avena">Sal</dt><dd class="text-right font-bold tabular-nums">10 g</dd>
+              </dl>
+              <p class="mt-4 flex items-baseline justify-between border-t-2 border-dashed border-miga pt-4 dark:border-centeno-3">
+                <span class="font-bold">Hidratación</span>
+                <span class="font-display text-4xl font-bold">75 %</span>
+              </p>
+            </article>
+
+            <!-- Diario -->
+            <article class="rounded-tarjeta border-2 border-corteza bg-harina p-6 md:col-span-3 lg:col-span-4 dark:border-centeno-3 dark:bg-centeno">
+              <h3 class="text-2xl font-bold">Diario de horneadas</h3>
+              <p class="mt-2 text-corteza-suave dark:text-avena">Apunta qué cambiaste y cómo salió.</p>
+              <ul class="mt-5 flex flex-col gap-2 text-sm">
+                <li class="flex items-center justify-between gap-3"><span>Hogaza de centeno</span><span class="font-bold text-horno-oscuro dark:text-trigo">★★★★☆</span></li>
+                <li class="flex items-center justify-between gap-3"><span>Chapata al 80 %</span><span class="font-bold text-horno-oscuro dark:text-trigo">★★★☆☆</span></li>
+                <li class="flex items-center justify-between gap-3"><span>Pan de molde</span><span class="font-bold text-horno-oscuro dark:text-trigo">★★★★★</span></li>
+              </ul>
+            </article>
+
+            <!-- Vacaciones -->
+            <article class="flex flex-col justify-between gap-6 rounded-tarjeta border-2 border-corteza bg-harina p-6 md:col-span-3 lg:col-span-8 lg:flex-row lg:items-center dark:border-centeno-3 dark:bg-centeno">
+              <div>
+                <h3 class="text-2xl font-bold">Modo vacaciones</h3>
+                <p class="mt-2 max-w-md text-corteza-suave dark:text-avena">¿Te vas una semana? Te decimos cómo dejarla en la nevera y cómo despertarla al volver.</p>
+              </div>
+              <p class="flex items-center gap-3 rounded-full bg-harina-2 px-5 py-3 font-bold dark:bg-centeno-2">
+                <span class="size-3 rounded-full bg-dormida" aria-hidden="true"></span>Dormida hasta el lunes
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PRECIOS ============ -->
+      <section id="precios" class="mx-auto max-w-pagina px-5 py-seccion md:px-8 lg:py-seccion-lg">
+        <h2 class="font-display text-5xl leading-none font-bold md:text-6xl">Precios <em class="font-medium">de barra de pan.</em></h2>
+        <div class="mt-12 grid gap-5 md:grid-cols-2">
+          <article class="flex flex-col rounded-tarjeta border-2 border-corteza p-6 md:p-8 dark:border-centeno-3">
+            <h3 class="font-display text-3xl font-bold italic">Miga</h3>
+            <p class="mt-4"><span class="font-display text-cifra font-bold">0 €</span></p>
+            <ul class="mt-6 flex flex-1 flex-col gap-3">
+              <li class="flex gap-3"><span class="mt-2 size-2 shrink-0 rounded-full bg-corteza dark:bg-harina" aria-hidden="true"></span>Una masa madre</li>
+              <li class="flex gap-3"><span class="mt-2 size-2 shrink-0 rounded-full bg-corteza dark:bg-harina" aria-hidden="true"></span>Avisos de refresco por temperatura</li>
+              <li class="flex gap-3"><span class="mt-2 size-2 shrink-0 rounded-full bg-corteza dark:bg-harina" aria-hidden="true"></span>Calculadora de hidratación</li>
+            </ul>
+            <a href="#descargar" class="mt-8 inline-flex justify-center rounded-full border-2 border-corteza px-6 py-3 font-bold transition-colors hover:bg-corteza hover:text-harina dark:border-harina dark:hover:bg-harina dark:hover:text-corteza">Empezar gratis</a>
+          </article>
+          <article class="flex flex-col rounded-tarjeta bg-corteza p-6 text-harina shadow-horno md:p-8 dark:bg-centeno-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h3 class="font-display text-3xl font-bold italic">Corteza</h3>
+              <span class="rounded-full bg-trigo px-3 py-1 text-xs font-bold text-corteza">Si horneas cada semana</span>
+            </div>
+            <p class="mt-4"><span class="font-display text-cifra font-bold">2,99 €</span> <span class="text-avena">/ mes</span></p>
+            <ul class="mt-6 flex flex-1 flex-col gap-3">
+              <li class="flex gap-3"><span class="mt-2 size-2 shrink-0 rounded-full bg-trigo" aria-hidden="true"></span>Masas madre sin límite</li>
+              <li class="flex gap-3"><span class="mt-2 size-2 shrink-0 rounded-full bg-trigo" aria-hidden="true"></span>Medición del levado con foto</li>
+              <li class="flex gap-3"><span class="mt-2 size-2 shrink-0 rounded-full bg-trigo" aria-hidden="true"></span>Planificador de horneado y diario</li>
+            </ul>
+            <a href="#descargar" class="mt-8 inline-flex justify-center rounded-full bg-trigo px-6 py-3 font-bold text-corteza transition-colors hover:bg-harina">Probar 30 días</a>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ PREGUNTAS ============ -->
+      <section id="preguntas" class="mx-auto grid max-w-pagina gap-8 px-5 pb-seccion md:px-8 lg:grid-cols-12 lg:pb-seccion-lg">
+        <h2 class="font-display text-5xl leading-none font-bold md:text-6xl lg:col-span-4">Dudas <em class="font-medium">de obrador.</em></h2>
+        <div class="flex flex-col gap-3 lg:col-span-8">
+          <details class="group rounded-tarjeta border-2 border-corteza p-5 open:bg-harina-2 dark:border-centeno-3 dark:open:bg-centeno-2" open>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold">
+              ¿Cómo sabe la app cuánto ha subido?
+              <span class="font-display text-3xl transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-3 text-corteza-suave dark:text-avena">Compara la altura de la masa con la goma que pusiste al refrescar. Solo necesita ver las dos en la misma foto.</p>
+          </details>
+          <details class="group rounded-tarjeta border-2 border-corteza p-5 open:bg-harina-2 dark:border-centeno-3 dark:open:bg-centeno-2">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold">
+              ¿Sirve si no tengo masa madre todavía?
+              <span class="font-display text-3xl transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-3 text-corteza-suave dark:text-avena">Sí: hay un plan de 7 días para criarla desde cero, con un aviso al día.</p>
+          </details>
+          <details class="group rounded-tarjeta border-2 border-corteza p-5 open:bg-harina-2 dark:border-centeno-3 dark:open:bg-centeno-2">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold">
+              ¿Y si se me pasa?
+              <span class="font-display text-3xl transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-3 text-corteza-suave dark:text-avena">Te lo marcamos en terracota y te proponemos un refresco más corto para recuperarla.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- ============ LLAMADA FINAL ============ -->
+      <section id="descargar" class="px-5 pb-seccion md:px-8 lg:pb-seccion-lg">
+        <div class="mx-auto flex max-w-pagina flex-col items-start gap-8 rounded-tarjeta bg-trigo p-8 text-corteza md:p-12 lg:flex-row lg:items-end lg:justify-between">
+          <h2 class="font-display text-titular font-bold">El sábado, <em class="font-medium">pan.</em></h2>
+          <div class="flex w-full flex-col gap-3 sm:w-auto">
+            <a href="#" class="inline-flex items-center justify-center gap-2 rounded-full bg-corteza px-7 py-4 font-bold text-harina transition-colors hover:bg-horno-oscuro">Descargar Fermento</a>
+            <p class="text-sm font-medium">Gratis para una masa madre · Android e iOS</p>
+          </div>
+        </div>
+      </section>
     </main>
+
+    <!-- ============ PIE ============ -->
+    <footer class="border-t-2 border-corteza dark:border-centeno-3">
+      <div class="mx-auto flex max-w-pagina flex-col gap-6 px-5 py-10 text-sm md:flex-row md:items-center md:justify-between md:px-8">
+        <p class="font-display text-2xl font-bold italic">Fermento</p>
+        <ul class="flex flex-wrap gap-x-6 gap-y-2 font-medium">
+          <li><a class="underline-offset-4 hover:underline" href="#como">Cómo funciona</a></li>
+          <li><a class="underline-offset-4 hover:underline" href="#planificador">Planificador</a></li>
+          <li><a class="underline-offset-4 hover:underline" href="#precios">Precios</a></li>
+        </ul>
+        <p class="text-corteza-suave dark:text-avena">Producto ficticio · Proyecto de PWIC, U-tad 2026-27</p>
+      </div>
+    </footer>
 
     <script type="module" src="/src/main.js"></script>
   </body>
