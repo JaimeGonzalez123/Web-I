@@ -1,0 +1,19 @@
+{
+  "name": "mision5-pixel-perfect",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Landing de AforoYa (aforo de gimnasios en tiempo real) maquetada con Tailwind CSS v4",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "author": "Jaime González",
+  "license": "MIT",
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.0"
+  }
+}
