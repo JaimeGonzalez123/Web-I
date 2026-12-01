@@ -114,7 +114,7 @@ Todas van con `motion-safe:`, así que si el sistema pide reducir movimiento no 
   - `npm run build` sin errores y revisión del CSS generado: existen `@keyframes entrada`, `levar` y `burbuja` y las clases `retardo-*`.
   - Capturas con Playwright en 360, 768 y 1280 px, en claro y oscuro, sin scroll horizontal. Las capturas destaparon un fallo: la marca del refresco quedaba **debajo** de la masa, porque un elemento con `transform` (la animación `levar`) se pinta en una capa superior. Se arregló con `z-10`, que funciona en los hijos de un grid sin necesidad de `position`.
   - Pruebas de comportamiento: el botón de tema pone `.dark` y guarda `oscuro`; el menú móvil se abre; con movimiento reducido no hay animaciones.
-- **Qué revisé o escribí yo**: [Completar: qué partes has leído línea a línea, qué cambiaste a mano y qué has probado tú en el navegador]
+- **Qué revisé o escribí yo**:Revise el funcionamieneto de la pagina al completo y que fuese coherente, al igual que correccion de fallos menores y detalles visuales.
 
 ## Autopsia
 
