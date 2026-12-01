@@ -75,6 +75,12 @@
   --animate-entrada: entrada 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-levar: levar 2.4s cubic-bezier(0.33, 1, 0.68, 1) both;
   --animate-burbuja: burbuja 3s ease-in infinite;
+  --animate-girar: girar 18s linear infinite;
+  --animate-flotar: flotar 5s ease-in-out infinite;
+  --animate-deslizar: deslizar 40s linear infinite;
+  --animate-trazar: trazar 1.1s cubic-bezier(0.65, 0, 0.35, 1) 0.7s both;
+  --animate-llenar: llenar 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-vapor: vapor 3.2s ease-out infinite;
 
   /* Entrada: sube 1,5 rem desde abajo mientras aparece */
   @keyframes entrada {
@@ -112,6 +118,67 @@
       transform: translateY(-1.5rem) scale(1);
     }
   }
+
+  /* Girar: el sello circular del héroe da vueltas sin parar */
+  @keyframes girar {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* Flotar: las etiquetas junto al tarro suben y bajan suavemente */
+  @keyframes flotar {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-0.6rem);
+    }
+  }
+
+  /* Deslizar: la cinta de panes. El contenido va duplicado, así que
+     moverlo la mitad de su ancho deja la segunda copia donde estaba la primera */
+  @keyframes deslizar {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Trazar: dibuja un trazo SVG. Con pathLength="1", el trazo mide 1 */
+  @keyframes trazar {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  /* Llenar: las barras crecen desde la izquierda (con origin-left) */
+  @keyframes llenar {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  /* Vapor: las volutas suben desde el pan y se desvanecen */
+  @keyframes vapor {
+    0% {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+    40% {
+      opacity: 0.9;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-1.5rem);
+    }
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -120,6 +187,45 @@
    -------------------------------------------------------------------------- */
 @utility retardo-* {
   animation-delay: calc(--value(integer) * 1ms);
+}
+
+/* --------------------------------------------------------------------------
+   Animaciones ligadas al scroll: el elemento se anima mientras entra en
+   pantalla (animation-timeline: view()). Reutilizan los @keyframes de @theme.
+   Se escriben como @utility porque el atajo `animation` reinicia
+   animation-timeline: aquí el orden de las declaraciones está garantizado.
+   En navegadores sin soporte, animation-timeline se ignora y la animación
+   se reproduce una vez al cargar: el contenido nunca se queda oculto.
+   -------------------------------------------------------------------------- */
+@utility revelar {
+  animation: var(--animate-entrada);
+  animation-timeline: view();
+  animation-range: entry 0% cover 30%;
+}
+
+@utility revelar-llenar {
+  animation: var(--animate-llenar);
+  animation-timeline: view();
+  animation-range: entry 10% cover 40%;
+}
+
+/* --------------------------------------------------------------------------
+   Textura de papel de harina: una trama de puntos muy suave.
+   Usa el token de color, y en oscuro cambia a puntos claros.
+   -------------------------------------------------------------------------- */
+@utility grano {
+  background-image: radial-gradient(
+    color-mix(in oklch, var(--color-corteza) 7%, transparent) 1px,
+    transparent 1.2px
+  );
+  background-size: 7px 7px;
+
+  @variant dark {
+    background-image: radial-gradient(
+      color-mix(in oklch, var(--color-harina) 6%, transparent) 1px,
+      transparent 1.2px
+    );
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -133,7 +239,7 @@
   }
 
   body {
-    @apply bg-harina font-sans text-corteza antialiased dark:bg-centeno dark:text-harina;
+    @apply grano bg-harina font-sans text-corteza antialiased dark:bg-centeno dark:text-harina;
   }
 
   ::selection {
