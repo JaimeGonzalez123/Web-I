@@ -131,11 +131,9 @@ Todas las animaciones van con `motion-safe:`, así que si el sistema pide reduci
 - **Qué hizo la IA**: propuso el producto y la dirección visual, escribió el `@theme`, la maqueta de `index.html`, los tres ficheros de JavaScript y este README, y revisó la página con capturas en 360, 768 y 1280 px en los dos temas.
 - **Prompts reales relevantes**:
   1. El enunciado de la M5 copiado tal cual («Maqueta una landing page real (de un producto inventado o de tu proyecto) con Tailwind CSS v4: responsive de móvil a escritorio, modo oscuro y un sistema de diseño coherente con @theme…» con la rúbrica).
-  2. «no lo hagas de aforo ya que es un proyecto comun con otros alumnos y no puede ser igual, haz uno nuevo».
-  3. «quiero que la mejores graficamente mucho mas y que tenga animaciones y demas» → sello giratorio, etiquetas flotantes, subrayado dibujado, cinta de panes, hogaza con vapor y animaciones al hacer scroll. La primera versión era la landing de AforoYa, nuestro proyecto de grupo de Proyectos III; la cambié por un producto inventado para que no coincidiera con la de mis compañeros. Por eso los primeros commits son de AforoYa.
+  2. «no lo hagas de aforo ya que es un proyecto comun con otros alumnos y no puede ser igual, haz uno nuevo». La primera versión era la landing de AforoYa, nuestro proyecto de grupo de Proyectos III; la cambié por un producto inventado para que no coincidiera con la de mis compañeros. Por eso los primeros commits son de AforoYa.
 - **Cómo lo verifiqué**:
-  - `npm run build` sin errores y revisión del CSS generado: están los `@keyframes` y las clases `retardo-*`, `revelar` y `grano`.
-  - Scroll con Playwright: la tarjeta de precios tiene opacidad 0 antes de llegar y 1 al entrar en pantalla.
+  - `npm run build` sin errores y revisión del CSS generado: existen `@keyframes entrada`, `levar` y `burbuja` y las clases `retardo-*`.
   - Capturas con Playwright en 360, 768 y 1280 px, en claro y oscuro, sin scroll horizontal. Las capturas destaparon un fallo: la marca del refresco quedaba **debajo** de la masa, porque un elemento con `transform` (la animación `levar`) se pinta en una capa superior. Se arregló con `z-10`, que funciona en los hijos de un grid sin necesidad de `position`.
   - Pruebas de comportamiento: el botón de tema pone `.dark` y guarda `oscuro`; el menú móvil se abre; con movimiento reducido no hay animaciones.
 - **Qué revisé o escribí yo**:Revise el funcionamieneto de la pagina al completo y que fuese coherente, al igual que correccion de fallos menores y detalles visuales.
