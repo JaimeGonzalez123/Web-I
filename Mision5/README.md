@@ -74,7 +74,7 @@ Comprobado con Playwright en 360, 768 y 1280 px, en claro y en oscuro: `scrollWi
 
 - **Grid** cuando hay que alinear en **dos dimensiones** o repartir columnas: héroe, pasos, planificador, bento, precios, la tabla de temperaturas (`grid-cols-[3.5rem_1fr_3rem]`: temperatura · barra · horas, para que todas las barras empiecen y acaben en el mismo sitio) y la calculadora (`dl` con `grid-cols-2`).
 - **Flex** para filas o columnas de **una dimensión**: cabecera, botones, listas, leyenda de estados, pie.
-- **Sin posicionamiento absoluto**: el tarro es un grid de **una sola celda** donde la masa y la marca del refresco se apilan con `col-start-1 row-start-1` y se apoyan abajo con `self-end`. Lo único «posicionado» es la cabecera `sticky` y el enlace «Saltar al contenido», que solo aparece con el foco del teclado.
+- **Sin posicionamiento absoluto**: el tarro es un grid de **una sola celda** donde la masa y la marca del refresco se apilan con `col-start-1 row-start-1` y se apoyan abajo con `self-end`. El sello usa el mismo truco: el texto que gira y la espiga quieta comparten celda. Lo único «posicionado» es la cabecera `sticky` y el enlace «Saltar al contenido», que solo aparece con el foco del teclado.
 
 ### Modo oscuro
 
@@ -87,21 +87,41 @@ Criterio de contraste: el texto sobre `trigo` es siempre `corteza`, en los dos t
 
 ### Animaciones (bonus)
 
-En `@theme` registro `--animate-entrada`, `--animate-levar` y `--animate-burbuja` con sus `@keyframes` dentro del propio `@theme`; Tailwind crea `animate-entrada`, `animate-levar` y `animate-burbuja`.
+En `@theme` registro nueve animaciones con sus `@keyframes` dentro del propio `@theme`; cada `--animate-*` crea su utilidad (`animate-entrada`, `animate-levar`…):
 
-- `entrada`: el texto del héroe sube y aparece, escalonado.
-- `levar`: la masa del tarro crece desde la mitad hasta su altura (`scaleY` con `origin-bottom`), como si levara.
-- `burbuja`: las burbujas de la masa suben y se desvanecen en bucle, cada una con un retardo distinto.
+| Utilidad | Dónde | Qué hace |
+|---|---|---|
+| `animate-entrada` | Texto del héroe | Sube 1,5 rem y aparece, escalonado con `retardo-*` |
+| `animate-trazar` | Subrayado de «en su punto.» | Dibuja el trazo SVG: `pathLength="1"` + `stroke-dasharray="1"` y se anima `stroke-dashoffset` de 1 a 0 |
+| `animate-levar` | Masa del tarro | Crece desde la mitad (`scaleY` con `origin-bottom`), como si levara |
+| `animate-burbuja` | Burbujas de la masa | Suben y se desvanecen en bucle, cada una con su retardo |
+| `animate-girar` | Sello «Sin prisas» | Gira sin parar; la espiga del centro está en la misma celda del grid y no gira |
+| `animate-flotar` | Etiquetas 23 °C y 6 h | Suben y bajan, desfasadas |
+| `animate-deslizar` | Cinta de panes | Bucle infinito: la lista va duplicada y se mueve `-50%` |
+| `animate-llenar` | Barras de temperatura y línea del planificador | Crecen desde la izquierda (`scaleX` con `origin-left`) |
+| `animate-vapor` | Vapor de la hogaza | Tres volutas que suben y se desvanecen, desfasadas |
 
-Para los retardos creé una utilidad funcional:
+Además, tres utilidades propias con `@utility`:
 
 ```css
+/* retardo-200 → animation-delay: 200ms */
 @utility retardo-* {
   animation-delay: calc(--value(integer) * 1ms);
 }
+
+/* Se anima mientras entra en pantalla, sin JavaScript */
+@utility revelar {
+  animation: var(--animate-entrada);
+  animation-timeline: view();
+  animation-range: entry 0% cover 30%;
+}
 ```
 
-Todas van con `motion-safe:`, así que si el sistema pide reducir movimiento no se anima nada (comprobado: `animation-name: none` con `reducedMotion: 'reduce'`). `entrada` y `levar` usan `both` para que el elemento esté en su estado inicial durante el retardo y no «salte».
+- `revelar` y `revelar-llenar` reutilizan los `@keyframes` de `@theme`, pero ligados al **scroll** (`animation-timeline: view()`): títulos, tarjetas y barras aparecen al entrar en pantalla. Van en `@utility` y no como `animate-entrada` + otra clase porque el atajo `animation` reinicia `animation-timeline`, y dentro de una sola regla el orden está garantizado. En navegadores sin soporte (Firefox), `animation-timeline` se ignora y la animación se reproduce una vez al cargar, así que el contenido nunca se queda oculto.
+- `grano`: la textura de puntos del fondo, con `radial-gradient` sobre el token de color y `@variant dark` dentro de la utilidad para el tema oscuro.
+- Al pasar el ratón: las tarjetas se levantan (`hover:-translate-y-1`), las flechas de los botones se mueven (`group-hover:`) y la ficha del tarro se inclina.
+
+Todas las animaciones van con `motion-safe:`, así que si el sistema pide reducir movimiento no se anima nada (comprobado con `reducedMotion: 'reduce'`: `animation-name: none` y todo visible). `entrada` y `levar` usan `both` para que el elemento esté en su estado inicial durante el retardo y no «salte».
 
 ## Uso de IA
 
@@ -109,9 +129,11 @@ Todas van con `motion-safe:`, así que si el sistema pide reducir movimiento no 
 - **Qué hizo la IA**: propuso el producto y la dirección visual, escribió el `@theme`, la maqueta de `index.html`, los tres ficheros de JavaScript y este README, y revisó la página con capturas en 360, 768 y 1280 px en los dos temas.
 - **Prompts reales relevantes**:
   1. El enunciado de la M5 copiado tal cual («Maqueta una landing page real (de un producto inventado o de tu proyecto) con Tailwind CSS v4: responsive de móvil a escritorio, modo oscuro y un sistema de diseño coherente con @theme…» con la rúbrica).
-  2. «no lo hagas de aforo ya que es un proyecto comun con otros alumnos y no puede ser igual, haz uno nuevo». La primera versión era la landing de AforoYa, nuestro proyecto de grupo de Proyectos III; la cambié por un producto inventado para que no coincidiera con la de mis compañeros. Por eso los primeros commits son de AforoYa.
+  2. «no lo hagas de aforo ya que es un proyecto comun con otros alumnos y no puede ser igual, haz uno nuevo».
+  3. «quiero que la mejores graficamente mucho mas y que tenga animaciones y demas» → sello giratorio, etiquetas flotantes, subrayado dibujado, cinta de panes, hogaza con vapor y animaciones al hacer scroll. La primera versión era la landing de AforoYa, nuestro proyecto de grupo de Proyectos III; la cambié por un producto inventado para que no coincidiera con la de mis compañeros. Por eso los primeros commits son de AforoYa.
 - **Cómo lo verifiqué**:
-  - `npm run build` sin errores y revisión del CSS generado: existen `@keyframes entrada`, `levar` y `burbuja` y las clases `retardo-*`.
+  - `npm run build` sin errores y revisión del CSS generado: están los `@keyframes` y las clases `retardo-*`, `revelar` y `grano`.
+  - Scroll con Playwright: la tarjeta de precios tiene opacidad 0 antes de llegar y 1 al entrar en pantalla.
   - Capturas con Playwright en 360, 768 y 1280 px, en claro y oscuro, sin scroll horizontal. Las capturas destaparon un fallo: la marca del refresco quedaba **debajo** de la masa, porque un elemento con `transform` (la animación `levar`) se pinta en una capa superior. Se arregló con `z-10`, que funciona en los hijos de un grid sin necesidad de `position`.
   - Pruebas de comportamiento: el botón de tema pone `.dark` y guarda `oscuro`; el menú móvil se abre; con movimiento reducido no hay animaciones.
 - **Qué revisé o escribí yo**:Revise el funcionamieneto de la pagina al completo y que fuese coherente, al igual que correccion de fallos menores y detalles visuales.
