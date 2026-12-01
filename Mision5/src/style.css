@@ -7,6 +7,14 @@
 @import "tailwindcss";
 
 /* --------------------------------------------------------------------------
+   Modo oscuro por clase
+   Por defecto dark: sigue a prefers-color-scheme. Lo redefinimos para que
+   dependa de la clase .dark en <html>: así el botón puede forzar un tema
+   (el script del <head> la pone según lo guardado o, si no hay nada, según el sistema).
+   -------------------------------------------------------------------------- */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* --------------------------------------------------------------------------
    Sistema de diseño (tokens)
    Cada variable de @theme crea utilidades: --color-volt → bg-volt, text-volt…
    -------------------------------------------------------------------------- */
