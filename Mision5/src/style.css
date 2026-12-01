@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AforoYa · hoja de estilos
+   Fermento · hoja de estilos
    Tailwind CSS v4 con configuración CSS-first: no hay tailwind.config.js.
    Todo el sistema de diseño se declara aquí, en @theme.
    ========================================================================== */
@@ -16,101 +16,56 @@
 
 /* --------------------------------------------------------------------------
    Sistema de diseño (tokens)
-   Cada variable de @theme crea utilidades: --color-volt → bg-volt, text-volt…
+   Cada variable de @theme crea utilidades: --color-trigo → bg-trigo, text-trigo…
+   La paleta sale de la panadería: harina, miga, corteza, centeno, trigo y horno.
    -------------------------------------------------------------------------- */
 @theme {
-  /* Tipografía: titulares condensados de marcador deportivo + texto legible */
-  --font-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
-  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  /* Tipografía: serif editorial con cursiva para titulares + sans redonda para texto */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
 
-  /* Escala propia para el titular gigante: crece con el ancho de pantalla */
-  --text-gigante: clamp(3.75rem, 15vw, 9.5rem);
-  --text-gigante--line-height: 0.9;
-  --text-marcador: clamp(3rem, 9vw, 5.5rem);
-  --text-marcador--line-height: 0.9;
+  /* Escala propia: titulares que crecen con el ancho de pantalla */
+  --text-titular: clamp(3rem, 11vw, 7rem);
+  --text-titular--line-height: 0.95;
+  --text-cifra: clamp(2.75rem, 7vw, 4.5rem);
+  --text-cifra--line-height: 1;
 
-  /* Superficies (modo claro: papel; modo oscuro: tinta) */
-  --color-papel: oklch(0.975 0.012 95);
-  --color-papel-2: oklch(0.935 0.018 95);
-  --color-linea: oklch(0.85 0.02 95);
-  --color-tinta: oklch(0.17 0.02 265);
-  --color-tinta-2: oklch(0.225 0.025 265);
-  --color-tinta-3: oklch(0.32 0.028 265);
+  /* Superficies del modo claro: harina */
+  --color-harina: oklch(0.97 0.015 85);
+  --color-harina-2: oklch(0.93 0.028 82);
+  --color-miga: oklch(0.86 0.045 78);
 
-  /* Texto secundario: uno para cada fondo, ambos con contraste AA */
-  --color-gris: oklch(0.43 0.02 265);
-  --color-niebla: oklch(0.8 0.015 265);
+  /* Superficies del modo oscuro: centeno */
+  --color-centeno: oklch(0.19 0.018 50);
+  --color-centeno-2: oklch(0.245 0.022 50);
+  --color-centeno-3: oklch(0.34 0.028 50);
 
-  /* Acento de marca: verde «volt», siempre con texto tinta encima */
-  --color-volt: oklch(0.91 0.2 122);
-  --color-volt-oscuro: oklch(0.42 0.11 135);
+  /* Texto: corteza sobre harina, avena sobre centeno (ambos con contraste AA) */
+  --color-corteza: oklch(0.28 0.045 45);
+  --color-corteza-suave: oklch(0.45 0.04 55);
+  --color-avena: oklch(0.83 0.03 75);
 
-  /* Semáforo de aforo: el corazón del producto */
-  --color-libre: oklch(0.75 0.17 152);
-  --color-medio: oklch(0.83 0.16 80);
-  --color-lleno: oklch(0.65 0.21 28);
+  /* Acentos: trigo (fondo, siempre con texto corteza) y horno (terracota) */
+  --color-trigo: oklch(0.83 0.13 82);
+  --color-horno: oklch(0.62 0.15 42);
+  --color-horno-oscuro: oklch(0.5 0.14 40);
+
+  /* Estados de la masa madre: el corazón del producto */
+  --color-dormida: oklch(0.72 0.045 240);
+  --color-despierta: oklch(0.83 0.13 82);
+  --color-punto: oklch(0.7 0.13 135);
+  --color-pasada: oklch(0.62 0.15 42);
 
   /* Espaciado y medidas propias */
   --spacing-seccion: 5rem;
   --spacing-seccion-lg: 8rem;
-  --container-pagina: 76rem;
+  --container-pagina: 74rem;
 
   /* Radios y sombras */
-  --radius-tarjeta: 1.5rem;
-  --radius-movil: 2.75rem;
-  --shadow-duro: 6px 6px 0 0 var(--color-tinta);
-  --shadow-duro-volt: 6px 6px 0 0 var(--color-volt);
-
-  /* ------------------------------------------------------------------------
-     Animaciones (reto bonus)
-     Cada --animate-* registrada aquí crea su utilidad: animate-entrada,
-     animate-crecer y animate-cinta. Los @keyframes van dentro de @theme
-     para que Tailwind solo los incluya en el CSS final si se usan.
-     ------------------------------------------------------------------------ */
-  --animate-entrada: entrada 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-crecer: crecer 1s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-cinta: cinta 40s linear infinite;
-
-  /* Entrada: sube 1,5 rem desde abajo mientras aparece */
-  @keyframes entrada {
-    from {
-      opacity: 0;
-      transform: translateY(1.5rem);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  /* Barras de la gráfica: crecen desde su base (origin-bottom) */
-  @keyframes crecer {
-    from {
-      transform: scaleY(0);
-    }
-    to {
-      transform: scaleY(1);
-    }
-  }
-
-  /* Cinta en directo: el contenido está duplicado, así que moverlo
-     la mitad de su ancho deja la segunda copia donde estaba la primera */
-  @keyframes cinta {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-50%);
-    }
-  }
-}
-
-/* --------------------------------------------------------------------------
-   Utilidad propia para escalonar las entradas: retardo-100 → 100 ms.
-   --value(integer) acepta cualquier número que se escriba en la clase.
-   -------------------------------------------------------------------------- */
-@utility retardo-* {
-  animation-delay: calc(--value(integer) * 1ms);
+  --radius-tarjeta: 1.25rem;
+  --radius-tarro: 3rem;
+  --shadow-horno: 0 24px 48px -24px oklch(0.28 0.045 45 / 0.45);
+  --shadow-sello: 4px 4px 0 0 var(--color-corteza);
 }
 
 /* --------------------------------------------------------------------------
@@ -124,10 +79,10 @@
   }
 
   body {
-    @apply bg-papel font-sans text-tinta antialiased dark:bg-tinta dark:text-papel;
+    @apply bg-harina font-sans text-corteza antialiased dark:bg-centeno dark:text-harina;
   }
 
   ::selection {
-    @apply bg-volt text-tinta;
+    @apply bg-trigo text-corteza;
   }
 }
