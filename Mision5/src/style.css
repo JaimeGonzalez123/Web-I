@@ -1,1 +1,74 @@
+/* ==========================================================================
+   AforoYa · hoja de estilos
+   Tailwind CSS v4 con configuración CSS-first: no hay tailwind.config.js.
+   Todo el sistema de diseño se declara aquí, en @theme.
+   ========================================================================== */
+
 @import "tailwindcss";
+
+/* --------------------------------------------------------------------------
+   Sistema de diseño (tokens)
+   Cada variable de @theme crea utilidades: --color-volt → bg-volt, text-volt…
+   -------------------------------------------------------------------------- */
+@theme {
+  /* Tipografía: titulares condensados de marcador deportivo + texto legible */
+  --font-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+
+  /* Escala propia para el titular gigante: crece con el ancho de pantalla */
+  --text-gigante: clamp(3.75rem, 15vw, 9.5rem);
+  --text-gigante--line-height: 0.82;
+  --text-marcador: clamp(3rem, 9vw, 5.5rem);
+  --text-marcador--line-height: 0.9;
+
+  /* Superficies (modo claro: papel; modo oscuro: tinta) */
+  --color-papel: oklch(0.975 0.012 95);
+  --color-papel-2: oklch(0.935 0.018 95);
+  --color-linea: oklch(0.85 0.02 95);
+  --color-tinta: oklch(0.17 0.02 265);
+  --color-tinta-2: oklch(0.225 0.025 265);
+  --color-tinta-3: oklch(0.32 0.028 265);
+
+  /* Texto secundario: uno para cada fondo, ambos con contraste AA */
+  --color-gris: oklch(0.43 0.02 265);
+  --color-niebla: oklch(0.8 0.015 265);
+
+  /* Acento de marca: verde «volt», siempre con texto tinta encima */
+  --color-volt: oklch(0.91 0.2 122);
+  --color-volt-oscuro: oklch(0.42 0.11 135);
+
+  /* Semáforo de aforo: el corazón del producto */
+  --color-libre: oklch(0.75 0.17 152);
+  --color-medio: oklch(0.83 0.16 80);
+  --color-lleno: oklch(0.65 0.21 28);
+
+  /* Espaciado y medidas propias */
+  --spacing-seccion: 5rem;
+  --spacing-seccion-lg: 8rem;
+  --container-pagina: 76rem;
+
+  /* Radios y sombras */
+  --radius-tarjeta: 1.5rem;
+  --radius-movil: 2.75rem;
+  --shadow-duro: 6px 6px 0 0 var(--color-tinta);
+  --shadow-duro-volt: 6px 6px 0 0 var(--color-volt);
+}
+
+/* --------------------------------------------------------------------------
+   Estilos base
+   -------------------------------------------------------------------------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* El header fijo no debe tapar el título al saltar a un ancla */
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-papel font-sans text-tinta antialiased dark:bg-tinta dark:text-papel;
+  }
+
+  ::selection {
+    @apply bg-volt text-tinta;
+  }
+}
