@@ -38,7 +38,7 @@
           <span class="font-display text-2xl font-black tracking-tight uppercase">AforoYa</span>
         </a>
 
-        <ul class="hidden items-center gap-8 text-sm font-semibold md:flex">
+        <ul class="hidden items-center gap-8 text-sm font-semibold lg:flex">
           <li><a class="transition-colors hover:text-volt-oscuro dark:hover:text-volt" href="#como">Cómo funciona</a></li>
           <li><a class="transition-colors hover:text-volt-oscuro dark:hover:text-volt" href="#app">La app</a></li>
           <li><a class="transition-colors hover:text-volt-oscuro dark:hover:text-volt" href="#gimnasios">Para gimnasios</a></li>
@@ -55,15 +55,15 @@
 <!--/T-->
           <a href="#descargar" class="hidden rounded-full bg-tinta px-5 py-2.5 text-sm font-semibold text-papel transition-colors hover:bg-volt hover:text-tinta sm:inline-flex dark:bg-volt dark:text-tinta dark:hover:bg-papel">Descargar</a>
 <!--T-->
-          <button id="boton-menu" type="button" class="grid size-10 place-items-center rounded-full border-2 border-tinta md:hidden dark:border-papel" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
+          <button id="boton-menu" type="button" class="grid size-10 place-items-center rounded-full border-2 border-tinta lg:hidden dark:border-papel" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
             <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           </button>
 <!--/T-->
         </div>
       </nav>
 <!--T-->
-      <!-- Menú en móvil: se despliega bajo la barra -->
-      <div id="menu-movil" class="hidden border-t border-linea md:hidden dark:border-tinta-3">
+      <!-- Menú en móvil y tableta: se despliega bajo la barra -->
+      <div id="menu-movil" class="hidden border-t border-linea lg:hidden dark:border-tinta-3">
         <ul class="mx-auto flex max-w-pagina flex-col px-5 py-2 font-display text-3xl font-extrabold uppercase">
           <li><a class="block py-2" href="#como">Cómo funciona</a></li>
           <li><a class="block py-2" href="#app">La app</a></li>
@@ -90,7 +90,7 @@
 
           <h1 class="mt-6 font-display text-gigante font-black uppercase">
             Entrena<br />
-            sin <span class="bg-volt px-2 text-tinta [box-decoration-break:clone]">esperas</span>.
+            sin <span class="inline-block bg-volt px-2 pt-[0.08em] text-tinta">esperas</span>.
           </h1>
 
           <p class="mt-6 max-w-xl text-lg text-gris md:text-xl dark:text-niebla">
@@ -254,7 +254,7 @@
           </ol>
           <!-- Eje de horas: mismo grid que las barras para que cada etiqueta quede debajo de la suya -->
           <div class="mt-2 grid grid-cols-16 gap-1 text-center text-xs text-gris tabular-nums md:gap-2 dark:text-niebla" aria-hidden="true">
-            <span>7</span><span class="max-md:invisible">8</span><span class="max-md:invisible">9</span><span>10</span><span class="max-md:invisible">11</span><span class="max-md:invisible">12</span><span>13</span><span class="max-md:invisible">14</span><span class="max-md:invisible">15</span><span>16</span><span class="max-md:invisible">17</span><span class="max-md:invisible">18</span><span class="font-bold text-tinta dark:text-papel">19</span><span class="font-bold text-volt-oscuro dark:text-volt">20</span><span class="max-md:invisible">21</span><span>22</span>
+            <span>7</span><span class="max-md:invisible">8</span><span class="max-md:invisible">9</span><span>10</span><span class="max-md:invisible">11</span><span class="max-md:invisible">12</span><span>13</span><span class="max-md:invisible">14</span><span class="max-md:invisible">15</span><span>16</span><span class="max-md:invisible">17</span><span class="max-md:invisible">18</span><span class="font-bold text-tinta max-md:invisible dark:text-papel">19</span><span class="font-bold text-volt-oscuro dark:text-volt">20</span><span class="max-md:invisible">21</span><span>22</span>
           </div>
         </figure>
       </section>

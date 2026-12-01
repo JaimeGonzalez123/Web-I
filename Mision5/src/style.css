@@ -25,7 +25,7 @@
 
   /* Escala propia para el titular gigante: crece con el ancho de pantalla */
   --text-gigante: clamp(3.75rem, 15vw, 9.5rem);
-  --text-gigante--line-height: 0.82;
+  --text-gigante--line-height: 0.9;
   --text-marcador: clamp(3rem, 9vw, 5.5rem);
   --text-marcador--line-height: 0.9;
 
