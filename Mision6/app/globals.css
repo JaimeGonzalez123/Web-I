@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+/* Sistema de diseño (como en la M5): cada token crea sus utilidades (bg-bosque, text-mortal…). */
+@theme {
+  --color-papel: oklch(0.97 0.015 85);
+  --color-papel-2: oklch(0.93 0.025 80);
+  --color-tierra: oklch(0.3 0.04 55);
+  --color-tierra-suave: oklch(0.45 0.04 60);
+  --color-bosque: oklch(0.32 0.06 150);
+  --color-musgo: oklch(0.62 0.11 135);
+  --color-sombrero: oklch(0.58 0.13 50);
+
+  --color-comestible: oklch(0.5 0.12 145);
+  --color-toxica: oklch(0.62 0.15 70);
+  --color-mortal: oklch(0.52 0.2 25);
+
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-sans: ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+
+  --radius-ficha: 1.25rem;
+  --shadow-ficha: 0 1px 0 oklch(0.3 0.04 55 / 0.08), 0 8px 24px -12px oklch(0.3 0.04 55 / 0.35);
+
+  --animate-brotar: brotar 0.5s ease-out both;
+  @keyframes brotar {
+    from { opacity: 0; transform: translateY(0.75rem); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+body {
+  background: var(--color-papel);
+  color: var(--color-tierra);
+}
+
+/* Barra del medidor del índice: crece desde la izquierda hasta su valor. */
+@keyframes llenar {
+  from { transform: scaleX(0); }
+}
+.medidor { transform-origin: left; animation: llenar 0.9s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
