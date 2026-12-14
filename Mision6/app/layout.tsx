@@ -1,6 +1,10 @@
 // Layout raíz (Server Component): cabecera, pie y el <main> que comparten todas las páginas.
 import type { Metadata } from "next";
 import Link from "next/link";
+// Fuentes autoalojadas: se empaquetan con la app en vez de pedirse a Google Fonts
+// (next/font/google necesita conexión a Google durante el build).
+import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource-variable/figtree";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -8,18 +12,23 @@ export const metadata: Metadata = {
   description: "Guía de setas de la península y un índice setero calculado con la lluvia real de los últimos 14 días.",
 };
 
+// Subrayado que crece desde la izquierda al pasar el ratón
+const enlace =
+  "bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_2px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size,color] duration-300 hover:bg-[length:100%_2px] hover:text-sombrero";
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es">
       <body className="flex min-h-dvh flex-col font-sans antialiased">
         <header className="border-b border-tierra/10 bg-papel/90 backdrop-blur sticky top-0 z-20">
           <nav className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-3">
-            <Link href="/" className="flex items-center gap-2 font-display text-xl font-bold text-bosque">
-              <span aria-hidden className="text-2xl">🍄</span> Micelio
+            <Link href="/" className="group flex items-center gap-2 font-display text-xl font-extrabold text-bosque">
+              <span aria-hidden className="inline-block text-2xl group-hover:motion-safe:animate-balanceo">🍄</span> Micelio
             </Link>
             <ul className="flex gap-5 text-sm font-medium">
-              <li><Link href="/#zonas" className="hover:text-sombrero">Zonas</Link></li>
-              <li><Link href="/setas" className="hover:text-sombrero">Guía de setas</Link></li>
+              <li><Link href="/#zonas" className={enlace}>Zonas</Link></li>
+              <li><Link href="/#juego" className={enlace}>Juego</Link></li>
+              <li><Link href="/setas" className={enlace}>Guía de setas</Link></li>
             </ul>
           </nav>
         </header>
