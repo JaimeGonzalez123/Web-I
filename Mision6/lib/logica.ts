@@ -140,3 +140,16 @@ export function validarAvistamiento(
 export function hoyEnMadrid(ahora: Date = new Date()): string {
   return new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Madrid" }).format(ahora);
 }
+
+/* ---------- Simulador «¿y si…?» (lo usa <SimuladorIndice> en el cliente) ---------- */
+
+/**
+ * Devuelve un clima hipotético: suma `lluviaExtra` mm al último día (como si lloviera hoy)
+ * y desplaza todas las temperaturas `deltaTemp` grados. No modifica el clima original.
+ */
+export function simularClima(clima: Clima, { lluviaExtra = 0, deltaTemp = 0 }: { lluviaExtra?: number; deltaTemp?: number }): Clima {
+  const mover = (t: number | null) => (valido(t) ? t + deltaTemp : t);
+  const lluvia = [...clima.lluvia];
+  if (lluvia.length > 0) lluvia[lluvia.length - 1] = Math.max(0, lluvia.at(-1) ?? 0) + Math.max(0, lluviaExtra);
+  return { lluvia, tmax: clima.tmax.map(mover), tmin: clima.tmin.map(mover) };
+}

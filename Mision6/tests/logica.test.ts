@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
 import { SETAS } from "@/lib/datos";
-import { calcularIndice, enTemporada, filtrarSetas, validarAvistamiento } from "@/lib/logica";
+import { calcularIndice, enTemporada, filtrarSetas, simularClima, validarAvistamiento } from "@/lib/logica";
 
 describe("enTemporada", () => {
   it("incluye los meses de inicio y fin (los bordes cuentan)", () => {
@@ -134,5 +134,27 @@ describe("validarAvistamiento", () => {
     for (const cuerpo of [null, [], "hola", 42]) {
       expect(validarAvistamiento(cuerpo, ctx)).toEqual({ ok: false, errores: { cuerpo: "El cuerpo debe ser un objeto JSON." } });
     }
+  });
+});
+
+describe("simularClima", () => {
+  const real = { lluvia: [1, null, 2], tmax: [10, null], tmin: [-1, 3] };
+
+  it("suma la lluvia al último día aunque fuera null, y mueve las temperaturas sin tocar los null", () => {
+    expect(simularClima({ ...real, lluvia: [1, 2, null] }, { lluviaExtra: 10, deltaTemp: 2 })).toEqual({
+      lluvia: [1, 2, 10],
+      tmax: [12, null],
+      tmin: [1, 5],
+    });
+  });
+
+  it("no modifica el clima original (el componente lo reutiliza en cada render)", () => {
+    const copia = structuredClone(real);
+    simularClima(real, { lluviaExtra: 30, deltaTemp: -5 });
+    expect(real).toEqual(copia);
+  });
+
+  it("una lluvia extra negativa no resta lluvia real", () => {
+    expect(simularClima(real, { lluviaExtra: -50 }).lluvia).toEqual([1, null, 2]);
   });
 });
