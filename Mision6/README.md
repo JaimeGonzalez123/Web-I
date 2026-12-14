@@ -6,7 +6,7 @@
 
 Hecho con **Next.js 16** (App Router, Turbopack), **React 19**, **TypeScript**, **Tailwind CSS v4** (lo de la M5, con `@theme`) y **Vitest + React Testing Library**.
 
-**Producción (bonus):** _pendiente de desplegar en Vercel_ <!-- [Completar] pega aquí la URL de producción -->
+**Producción (bonus):** https://web-i-psi.vercel.app/ (Vercel, Root Directory `Mision6`)
 
 ## Cómo arrancarlo
 
@@ -169,4 +169,5 @@ Para comprobar que las aserciones comprueban de verdad, rompí a propósito tres
 
 1. En vercel.com → *Add New Project* → importar el repositorio `Web-I`.
 2. **Root Directory**: `Mision6`. Framework: Next.js (lo detecta solo). Sin variables de entorno.
-3. *Deploy*, y pegar la URL de producción arriba, en «Producción».
+3. *Deploy*. Está desplegado en https://web-i-psi.vercel.app/ (con datos reales de Open-Meteo, la portada daba el 14-dic Guadarrama 0, Soria 0, Toledo 23 y Baztán 58).
+4. Ojo: en Vercel los avistamientos nuevos viven en la memoria de cada función serverless, así que pueden desaparecer o no verse en todas las peticiones (ver Autopsia 2).
