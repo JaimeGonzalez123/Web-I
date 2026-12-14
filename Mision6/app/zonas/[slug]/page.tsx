@@ -1,19 +1,13 @@
 // /zonas/:slug — Server Component asíncrono.
-//  1. Zona inexistente → notFound() (404 con app/not-found.tsx).
+//  1. Que la zona exista ya lo ha comprobado ./layout.tsx (notFound → 404).
 //  2. Fetch del tiempo EN EL SERVIDOR (lib/clima.ts). Si falla, el error sube a ./error.tsx.
 //  3. Mientras llega la respuesta, Next muestra ./loading.tsx (streaming).
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getSetas, getZona } from "@/lib/datos";
 import { getClima } from "@/lib/clima";
 import { calcularIndice, enTemporada, hoyEnMadrid } from "@/lib/logica";
 import EtiquetaTipo from "@/components/EtiquetaTipo";
-
-export async function generateMetadata({ params }: PageProps<"/zonas/[slug]">): Promise<Metadata> {
-  const zona = await getZona((await params).slug);
-  return { title: zona ? `Setas en ${zona.nombre}` : "Zona no encontrada" };
-}
 
 const COLOR_VEREDICTO = {
   "A por la cesta": "bg-comestible",
@@ -24,7 +18,7 @@ const COLOR_VEREDICTO = {
 export default async function PaginaZona({ params }: PageProps<"/zonas/[slug]">) {
   const { slug } = await params;
   const zona = await getZona(slug);
-  if (!zona) notFound();
+  if (!zona) notFound(); // no debería pasar (lo filtra el layout), pero así TypeScript sabe que existe
 
   const [clima, setas] = await Promise.all([getClima(zona.lat, zona.lon), getSetas()]);
   const indice = calcularIndice(clima);
@@ -33,12 +27,8 @@ export default async function PaginaZona({ params }: PageProps<"/zonas/[slug]">)
   const maxLluvia = Math.max(10, ...clima.lluvia.map((mm) => mm ?? 0));
 
   return (
-    <article className="motion-safe:animate-brotar">
-      <Link href="/#zonas" className="text-sm font-medium text-sombrero hover:underline">← Todas las zonas</Link>
-      <h1 className="mt-3 font-display text-4xl font-bold text-bosque">{zona.nombre}</h1>
-      <p className="text-tierra-suave">{zona.provincia} · {zona.descripcion}</p>
-
-      <section className="mt-8 rounded-ficha bg-white p-6 shadow-ficha" aria-labelledby="titulo-indice">
+    <div className="motion-safe:animate-brotar">
+      <section className="rounded-ficha bg-white p-6 shadow-ficha" aria-labelledby="titulo-indice">
         <h2 id="titulo-indice" className="text-sm font-semibold tracking-widest text-tierra-suave uppercase">Índice setero</h2>
         {indice ? (
           <>
@@ -92,6 +82,6 @@ export default async function PaginaZona({ params }: PageProps<"/zonas/[slug]">)
           ))}
         </ul>
       </section>
-    </article>
+    </div>
   );
 }
