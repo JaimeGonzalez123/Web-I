@@ -49,6 +49,12 @@ export default function FormAvistamiento({ seta, zonas }: { seta: string; zonas:
   }
 
   const campo = "rounded-lg border border-tierra/20 bg-papel px-3 py-2 font-normal aria-invalid:border-mortal";
+  // El error va FUERA del <label>: si estuviera dentro, pasaría a formar parte del nombre
+  // del campo («Zona Elige una zona…») en vez de su descripción. Lo cazó el test de RTL.
+  const accesible = (nombre: keyof Errores) => ({
+    "aria-invalid": !!errores[nombre],
+    "aria-describedby": errores[nombre] ? `error-${nombre}` : undefined,
+  });
   const error = (nombre: keyof Errores) =>
     errores[nombre] && <span id={`error-${nombre}`} className="text-xs font-normal text-mortal">{errores[nombre]}</span>;
 
@@ -56,32 +62,32 @@ export default function FormAvistamiento({ seta, zonas }: { seta: string; zonas:
     <form onSubmit={enviar} noValidate className="mt-6 grid gap-4 rounded-ficha bg-papel-2 p-5 sm:grid-cols-2" aria-labelledby="titulo-form">
       <h3 id="titulo-form" className="font-display text-xl font-bold text-bosque sm:col-span-2">¿La has visto? Apúntala</h3>
 
-      <label className="flex flex-col gap-1 text-sm font-medium">
-        Zona
-        <select name="zona" defaultValue="" className={campo} aria-invalid={!!errores.zona} aria-describedby="error-zona">
+      <div className="flex flex-col gap-1 text-sm font-medium">
+        <label htmlFor="campo-zona">Zona</label>
+        <select id="campo-zona" name="zona" defaultValue="" className={campo} {...accesible("zona")}>
           <option value="" disabled>Elige una zona</option>
           {zonas.map((z) => <option key={z.slug} value={z.slug}>{z.nombre}</option>)}
         </select>
         {error("zona")}
-      </label>
+      </div>
 
-      <label className="flex flex-col gap-1 text-sm font-medium">
-        Fecha
-        <input type="date" name="fecha" defaultValue={hoyEnMadrid()} max={hoyEnMadrid()} className={campo} aria-invalid={!!errores.fecha} aria-describedby="error-fecha" />
+      <div className="flex flex-col gap-1 text-sm font-medium">
+        <label htmlFor="campo-fecha">Fecha</label>
+        <input type="date" id="campo-fecha" name="fecha" defaultValue={hoyEnMadrid()} max={hoyEnMadrid()} className={campo} {...accesible("fecha")} />
         {error("fecha")}
-      </label>
+      </div>
 
-      <label className="flex flex-col gap-1 text-sm font-medium">
-        Cuántas
-        <input type="number" name="cantidad" min={1} max={99} defaultValue={1} className={campo} aria-invalid={!!errores.cantidad} aria-describedby="error-cantidad" />
+      <div className="flex flex-col gap-1 text-sm font-medium">
+        <label htmlFor="campo-cantidad">Cuántas</label>
+        <input type="number" id="campo-cantidad" name="cantidad" min={1} max={99} defaultValue={1} className={campo} {...accesible("cantidad")} />
         {error("cantidad")}
-      </label>
+      </div>
 
-      <label className="flex flex-col gap-1 text-sm font-medium">
-        Nota (opcional)
-        <input type="text" name="nota" maxLength={200} placeholder="Bajo los pinos, junto al arroyo…" className={campo} aria-invalid={!!errores.nota} aria-describedby="error-nota" />
+      <div className="flex flex-col gap-1 text-sm font-medium">
+        <label htmlFor="campo-nota">Nota (opcional)</label>
+        <input type="text" id="campo-nota" name="nota" maxLength={200} placeholder="Bajo los pinos, junto al arroyo…" className={campo} {...accesible("nota")} />
         {error("nota")}
-      </label>
+      </div>
 
       <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
         <button type="submit" disabled={enviando} className="rounded-full bg-bosque px-6 py-2 font-medium text-papel hover:bg-bosque/90 disabled:opacity-60">
