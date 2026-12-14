@@ -135,3 +135,8 @@ export function validarAvistamiento(
     datos: { seta: c.seta as string, zona: c.zona as string, fecha, cantidad: cantidad as number, nota: (nota as string).trim() },
   };
 }
+
+/** Fecha "YYYY-MM-DD" en hora de Madrid (en Vercel el servidor va en UTC: a las 00:30 de aquí, allí aún es ayer). */
+export function hoyEnMadrid(ahora: Date = new Date()): string {
+  return new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Madrid" }).format(ahora);
+}

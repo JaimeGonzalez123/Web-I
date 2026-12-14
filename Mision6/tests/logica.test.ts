@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from "vitest";
 import { SETAS } from "@/lib/datos";
 import { calcularIndice, enTemporada, filtrarSetas, validarAvistamiento } from "@/lib/logica";
