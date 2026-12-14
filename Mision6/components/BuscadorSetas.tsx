@@ -38,7 +38,7 @@ export default function BuscadorSetas({ inicial }: { inicial: Seta[] }) {
         const json: { setas: Seta[] } = await res.json();
         setSetas(json.setas);
         setEstado("listo");
-      } catch (e) {
+      } catch {
         if (!control.signal.aborted) setEstado("error");
       }
     }, 250); // pequeña espera (debounce): no lanzar una petición por cada tecla
